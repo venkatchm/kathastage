@@ -1,0 +1,6 @@
+.venv/
+.env
+renders/
+__pycache__/
+*.pyc
+telemetry.jsonl
