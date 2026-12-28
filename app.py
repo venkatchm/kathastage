@@ -22,9 +22,11 @@ from typing import Any, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+from lab_report import build_report
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -33,6 +35,8 @@ RENDERS_DIR = BASE_DIR / "renders"
 RENDERS_DIR.mkdir(exist_ok=True)
 STATIC_DIR = BASE_DIR / "static"
 TELEMETRY_FILE = BASE_DIR / "telemetry.jsonl"
+LAB_AUDIO_DIR = BASE_DIR / "lab_audio"
+LAB_RESULTS = BASE_DIR / "lab_results.json"
 TARGET_RATE = 22050
 MAX_CHARS = 500
 MODEL_LABEL = "Sarvam's latest TTS model"
@@ -615,6 +619,43 @@ def telemetry_report(download: bool = False):
     if download:
         return JSONResponse(report, headers={"Content-Disposition": "attachment; filename=kathastage_beta_report.json"})
     return report
+
+
+# ---------------------------------------------------------------- beta lab
+def load_lab() -> dict[str, Any]:
+    if not LAB_RESULTS.exists():
+        raise HTTPException(404, "No lab results yet. Run stress_suite.py first.")
+    return json.loads(LAB_RESULTS.read_text(encoding="utf-8"))
+
+
+@app.get("/lab")
+def lab():
+    return FileResponse(STATIC_DIR / "lab.html")
+
+
+@app.get("/api/lab/results")
+def lab_results(download: bool = False):
+    headers = {"Content-Disposition": 'attachment; filename="kathastage_beta_lab.json"'} if download else None
+    return JSONResponse(load_lab(), headers=headers)
+
+
+@app.get("/api/lab/report.md")
+def lab_report():
+    return Response(build_report(load_lab()), media_type="text/markdown; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="kathastage_beta_test_report.md"'})
+
+
+@app.get("/lab-audio/{name}")
+def lab_audio(name: str):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+\.wav", name):
+        raise HTTPException(404, "Lab clip not found")
+    path = LAB_AUDIO_DIR / name
+    if path.exists():
+        return FileResponse(path, media_type="audio/wav")
+    mp3 = LAB_AUDIO_DIR / (name[:-4] + ".mp3")
+    if mp3.exists():
+        return FileResponse(mp3, media_type="audio/mpeg")
+    raise HTTPException(404, "Lab clip not found")
 
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

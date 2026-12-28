@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Beta Lab | KathaStage</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --text:#23262d; --muted:#4b5160; --line:#d5d9e1; --line2:#b9bfcb;
+          --accent:#b8420a; --accent-soft:#fff1e8; --bad:#a3162a; --bad-soft:#fdecee; --good:#0d6b43; --good-soft:#e8f6ef; --focus:#1d4ed8; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Bengali","Noto Sans Telugu","Noto Sans Kannada","Noto Sans Malayalam","Noto Sans Gujarati","Noto Sans Oriya","Noto Sans Gurmukhi",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:18px; line-height:1.6; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px 16px; flex-wrap:wrap; padding:14px 28px; border-bottom:1px solid var(--line); background:#fff; }
+  .brand { display:flex; align-items:center; gap:12px; font-size:21px; font-weight:700; color:var(--ink); }
+  .logo { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:21px; background:#ffe3d1; }
+  .badge { font-size:15px; padding:6px 12px; border-radius:999px; border:1px solid #f0c3a6; color:#7a2e06; background:var(--accent-soft); font-weight:600; }
+  .nav { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+  .nav a { color:var(--muted); text-decoration:none; font-size:16px; font-weight:600; padding:7px 14px; border-radius:9px; white-space:nowrap; }
+  .nav a:hover { color:var(--ink); } .nav a[aria-current] { background:var(--ink); color:#fff; }
+
+  main { max-width:1040px; margin:0 auto; padding:36px 24px 80px; }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 14px; color:var(--ink); letter-spacing:-.01em; }
+  h2 { font-size:28px; line-height:1.25; margin:52px 0 10px; color:var(--ink); }
+  h3 { font-size:20px; margin:0 0 10px; color:var(--ink); }
+  p { margin:0 0 14px; max-width:72ch; }
+  .lead { font-size:21px; line-height:1.55; color:var(--ink); max-width:68ch; }
+  .muted { color:var(--muted); } .small { font-size:16px; }
+  a { color:#1d4ed8; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:26px 0 8px; padding:0; list-style:none; counter-reset:s; }
+  .steps li { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-size:17px; }
+  .steps li b { display:block; color:var(--ink); font-size:18px; margin-bottom:4px; }
+  .toc { display:flex; flex-wrap:wrap; gap:8px 10px; margin:18px 0 0; padding:0; list-style:none; }
+  .toc a { display:inline-block; padding:6px 12px; border-radius:999px; background:#fff; border:1px solid var(--line2); text-decoration:none; color:var(--ink); font-size:16px; }
+  .toc a:hover { border-color:var(--ink); }
+
+  .finding { background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 28px; margin:20px 0; }
+  .finding .kind { display:inline-block; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .finding.bad .kind { background:var(--bad-soft); color:var(--bad); }
+  .finding.good .kind { background:var(--good-soft); color:var(--good); }
+  .finding h3 { font-size:25px; line-height:1.3; margin:0 0 10px; }
+  .finding .num { color:var(--muted); font-weight:600; margin-right:6px; }
+  .listen { font-weight:700; color:var(--ink); margin:18px 0 10px; }
+  .cmp { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .cmp.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .clip { border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:#fbfbfc; min-width:0; }
+  .clip .lbl { font-weight:700; color:var(--ink); font-size:17px; line-height:1.35; }
+  .clip .sub { color:var(--muted); font-size:15.5px; margin-top:2px; }
+  .clip .say { font-size:16px; margin-top:8px; overflow-wrap:anywhere; }
+  .clip .say em { font-style:normal; font-weight:600; color:#7a2e06; background:var(--accent-soft); border-radius:4px; padding:0 4px; }
+  audio { width:100%; height:42px; margin:10px 0 2px; }
+  .note { border-left:4px solid var(--line2); padding:4px 0 4px 14px; color:var(--muted); font-size:16.5px; margin:16px 0 0; }
+  .caveats { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin-top:20px; }
+  .caveats ul { margin:6px 0 0; padding-left:22px; } .caveats li { margin:6px 0; }
+
+  details.block { background:#fff; border:1px solid var(--line); border-radius:14px; margin:14px 0; }
+  details.block > summary { cursor:pointer; padding:16px 20px; font-weight:700; font-size:19px; color:var(--ink); list-style:none; display:flex; gap:12px; align-items:center; }
+  details.block > summary::-webkit-details-marker { display:none; }
+  details.block > summary::before { content:"+"; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px; background:var(--bg); border:1px solid var(--line2); font-weight:700; flex:none; }
+  details.block[open] > summary::before { content:"–"; }
+  details.block > summary .hint { font-weight:400; color:var(--muted); font-size:16px; margin-left:auto; text-align:right; }
+  details.block > .inner { padding:4px 20px 22px; border-top:1px solid var(--line); }
+  details.sub { margin:10px 0; } details.sub > summary { cursor:pointer; font-weight:600; color:var(--ink); }
+  .dl { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0; }
+  .btn, button { font:inherit; font-size:16px; cursor:pointer; border-radius:10px; border:1px solid var(--line2); background:#fff; color:var(--ink); padding:8px 14px; text-decoration:none; display:inline-block; }
+  .btn:hover, button:hover { border-color:var(--ink); } .btn.primary { background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700; }
+
+  /* detailed data (kept from the original lab) */
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; min-width:0; }
+  .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; margin-top:14px; } .cols > div { min-width:0; }
+  .find { padding:14px 0; border-top:1px solid var(--line); } .find:first-of-type { border-top:0; padding-top:4px; }
+  .find .stat { font-size:24px; font-weight:750; font-variant-numeric:tabular-nums; } .ugly .stat { color:var(--bad); } .good .stat { color:var(--good); }
+  .find .t { font-weight:650; } .find .d { color:var(--text); font-size:16px; margin:4px 0 8px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; } .chip { font-size:15px; padding:5px 11px; }
+  .rid { font-family:ui-monospace,Menlo,monospace; font-size:13.5px; color:var(--muted); word-break:break-all; }
+  .controls { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; margin:12px 0; font-size:16px; }
+  select { background:#fff; color:var(--ink); border:1px solid var(--line2); border-radius:9px; padding:7px 9px; font:inherit; font-size:16px; max-width:100%; }
+  .s1 { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:18px; align-items:start; } .scroll { overflow-x:auto; }
+  table.mx { border-collapse:separate; border-spacing:4px; width:100%; min-width:760px; } .mx th { font-size:14px; color:var(--muted); font-weight:600; text-align:left; padding:4px; vertical-align:bottom; } .mx th[scope=row] { vertical-align:middle; color:var(--ink); font-size:15px; white-space:nowrap; }
+  .cell { width:100%; min-height:50px; text-align:left; padding:6px 8px; border-radius:8px; font-size:14px; line-height:1.3; } .cell b { display:block; font-size:15px; font-variant-numeric:tabular-nums; }
+  .cell.ok { background:#e8f6ef; border-color:#9fd3ba; } .cell.warning { background:#fff5d6; border-color:#d9b64a; } .cell.anomaly, .cell.error { background:#fdecee; border-color:#e39aa5; }
+  .cell.sel { outline:3px solid var(--accent); } .cell.dim { opacity:.25; } .none { display:block; min-height:50px; border:1px dashed var(--line2); border-radius:8px; }
+  .detail { position:sticky; top:16px; background:#fbfbfc; } @media (max-height:760px) { .detail { position:static; } }
+  .prompt { font-size:17px; background:#f6f7f9; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; overflow-wrap:anywhere; } .prompt em { font-style:normal; font-weight:600; color:#7a2e06; }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:10px 0; font-size:15.5px; } dt { color:var(--muted); } dd { margin:0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+  .flag { color:var(--bad); font-size:15.5px; } .warn { color:#7a5200; font-size:15.5px; }
+  .verdict button.on { background:#1d4ed8; border-color:#1d4ed8; color:#fff; font-weight:700; }
+  .takes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:10px; } .stack { display:grid; gap:16px; margin-top:14px; }
+  .bar { display:grid; grid-template-columns:70px 1fr 72px; gap:8px; align-items:center; font-size:14.5px; margin:4px 0; } .bar i { display:block; height:9px; border-radius:4px; } .track { background:#e6e8ee; border-radius:4px; } .bar span:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+  .spreads { display:flex; gap:6px 20px; flex-wrap:wrap; font-size:16px; } .spreads b { font-variant-numeric:tabular-nums; } .hot { color:var(--bad); }
+  .chunks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:14px; } .pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; } .pair > div { min-width:0; }
+  svg#curve { width:100%; height:auto; background:#fbfbfc; border:1px solid var(--line); border-radius:10px; }
+  h4.dh { font-size:22px; margin:26px 0 4px; color:var(--ink); }
+
+  .fix { border-left:4px solid var(--good); background:var(--good-soft); padding:10px 14px; border-radius:0 10px 10px 0; margin:16px 0 0; font-size:16.5px; }
+  .fix em { font-style:normal; font-weight:600; }
+  .subh { font-size:22px; margin:30px 0 4px; }
+  .tscroll { overflow-x:auto; margin:22px 0 6px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+  table.cmpT { border-collapse:collapse; width:100%; min-width:640px; font-size:16px; }
+  .cmpT th, .cmpT td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .cmpT thead th { background:#f6f7f9; color:var(--ink); }
+  .cmpT tbody th { font-weight:600; color:var(--ink); }
+  .cmpT td { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #longscenes > p em, .finding p em { font-style:normal; font-weight:600; color:#7a2e06; }
+  @media (max-width:1100px) { .s1,.cols { grid-template-columns:minmax(0,1fr); } .detail { position:static; } }
+  @media (max-width:760px) {
+    body { font-size:17px; } header { padding:12px 16px; } main { padding:24px 14px 60px; }
+    h1 { font-size:31px; } h2 { font-size:24px; } .lead { font-size:19px; }
+    .steps, .cmp, .cmp.three, .takes, .chunks, .pair { grid-template-columns:minmax(0,1fr); }
+    .finding { padding:20px 16px; } .finding h3 { font-size:22px; }
+    details.block > summary { flex-wrap:wrap; } details.block > summary .hint { margin-left:0; text-align:left; width:100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🎭</div>KathaStage</div>
+  <nav class="nav" aria-label="Pages"><a href="/">Studio</a><a href="/lab" aria-current="page">Beta Lab</a></nav>
+  <span class="badge">Testing Sarvam's latest TTS model</span>
+</header>
+<main id="app"><p class="muted">Loading results…</p></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const LANG = { "en-IN":"English","hi-IN":"Hindi","bn-IN":"Bengali","ta-IN":"Tamil","te-IN":"Telugu","gu-IN":"Gujarati","kn-IN":"Kannada","ml-IN":"Malayalam","mr-IN":"Marathi","pa-IN":"Punjabi","od-IN":"Odia" };
+const STATUS = { ok:"No flag", warning:"API warning", anomaly:"Flagged", error:"API error" };
+const n = (v, d = 1) => v == null ? "n/a" : Number(v).toFixed(d), pct = v => v == null ? "n/a" : Math.round(v * 100) + "%";
+const signed = (v, d = 1) => (v > 0 ? "+" : "") + n(v, d);
+const player = (f, label) => '<audio controls preload="metadata" aria-label="' + esc(label) + '" src="/lab-audio/' + esc(f) + '"></audio>';
+const script = t => esc(t).replace(/&lt;\/?[a-z]+&gt;|\[[A-Z]+\]/gi, m => "<em>" + m + "</em>");
+const store = { get() { try { return JSON.parse(localStorage.getItem("labVerdicts") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("labVerdicts", JSON.stringify(v)); } catch {} } };
+let D, C, selected = null;
+
+function clipName(v) {
+  const l = LANG[v.language_code] || v.language_code;
+  if (v.suite === 2) return "Take " + v.take;
+  if (v.suite === 3) return "Chunk " + v.chunk;
+  if (v.suite === 4) return l + ", " + v.variant;
+  return l + ", " + v.tag;
+}
+function facts(v) {
+  const d = v.delivery, s = v.tag_slot, rows = [
+    ["Length", n(v.duration_sec, 2) + " s"], ["Loudness", n(v.rms_dbfs) + " dBFS RMS, peak " + n(v.peak_dbfs)],
+    ["Pitch", n(v.mean_f0_hz, 0) + " Hz mean, ±" + n(v.std_f0_hz, 0)], ["Silence", pct(v.silence_ratio)]];
+  if (s) rows.push([v.suite ? "Sound tag" : "Same spot", n(s.slot_sec, 2) + " s slot, " + n(s.sound_sec, 2) + " s of sound"]);
+  if (d) rows.push(["Before / after", pct(d.voiced_before) + " / " + pct(d.voiced_after) + " voiced, " + signed(d.level_jump_db) + " dB"]);
+  rows.push(["Voice", v.speaker], ["Latency", v.latency_ms + " ms"]);
+  if (v.transcript) rows.push(["Heard by STT", v.transcript]);
+  return "<dl>" + rows.map(r => "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl>";
+}
+function notes(v) {
+  return (v.flags || []).map(f => '<div class="flag">Flag: ' + esc(f) + "</div>").join("") +
+    ((v.warnings || []).length ? v.warnings.map(w => '<div class="warn">API warning: ' + esc(w) + "</div>").join("") : '<div class="muted small">API warnings: none</div>');
+}
+const ridLine = v => '<div class="rid">request_id ' + esc(v.request_id) + "</div>";
+
+function showClip(id, play) {
+  const v = C[id]; if (!v) return;
+  selected = id;
+  $$(".cell").forEach(b => b.classList.toggle("sel", b.dataset.id === id));
+  const ctl = Object.values(C).find(x => x.control_for === id), mine = store.get()[id];
+  $("#detail").innerHTML = "<h3>" + esc(clipName(v)) + '</h3><div class="prompt">' + script(v.text) + "</div>" + (v.file ? player(v.file, clipName(v)) : "") + notes(v) + facts(v) + ridLine(v) +
+    (ctl ? '<div style="margin-top:12px" class="small">Same line, tags removed (' + (ctl.delivery ? pct(ctl.delivery.voiced_before) + " voiced before the laugh point" : n(ctl.mean_f0_hz, 0) + " Hz mean pitch") + ")</div>" + player(ctl.file, "Untagged control") + ridLine(ctl) : "") +
+    '<div class="verdict" style="margin-top:14px"><div class="small muted" style="margin-bottom:6px">What do you hear? Saved in this browser only.</div><div class="chips">' +
+    ["Performed", "Weak", "Missing", "Read aloud"].map(x => '<button class="chip' + (mine === x ? " on" : "") + '" aria-pressed="' + (mine === x) + '" data-verdict="' + x + '">' + x + "</button>").join("") + "</div></div>";
+  if (play) { const a = $("#detail audio"); if (a) a.play().catch(() => {}); }
+}
+
+const METRIC = {
+  status: ["Flags", v => STATUS[v.status], null], duration: ["Length", v => n(v.duration_sec, 2) + " s", v => v.duration_sec],
+  rms: ["Loudness", v => n(v.rms_dbfs) + " dB", v => v.rms_dbfs], f0: ["Mean pitch", v => n(v.mean_f0_hz, 0) + " Hz", v => v.mean_f0_hz],
+  silence: ["Silence", v => pct(v.silence_ratio), v => v.silence_ratio], slot: ["Sound tag slot", v => v.tag_slot ? n(v.tag_slot.slot_sec, 2) + " s" : "no sound tag", v => v.tag_slot && v.tag_slot.slot_sec],
+  latency: ["Latency", v => v.latency_ms + " ms", v => v.latency_ms] };
+
+function matrix() {
+  const s1 = Object.values(C).filter(v => v.suite === 1), tags = [...new Set(s1.map(v => v.tag))];
+  const fl = $("#fLang").value, ft = $("#fTag").value, only = $("#fFlag").checked, m = METRIC[$("#fMetric").value];
+  const vals = m[2] ? s1.map(m[2]).filter(x => x != null) : [], lo = Math.min(...vals), hi = Math.max(...vals);
+  const cols = tags.filter(t => !ft || t === ft);
+  $("#matrix").innerHTML = '<table class="mx"><thead><tr><th>Language</th>' + cols.map(t => '<th scope="col">' + esc(t) + "</th>").join("") + "</tr></thead><tbody>" +
+    Object.keys(LANG).filter(l => !fl || l === fl).map(l => '<tr><th scope="row">' + LANG[l] + "</th>" + cols.map(t => {
+      const v = s1.find(x => x.language_code === l && x.tag === t);
+      if (!v) return '<td><span class="none" title="Not tested"></span></td>';
+      let style = "";
+      if (m[2] && m[2](v) != null) style = ' style="background:rgba(29,78,216,' + (0.06 + 0.4 * (m[2](v) - lo) / (hi - lo || 1)).toFixed(2) + ')"';
+      const dim = only && v.status === "ok";
+      return '<td><button class="cell ' + v.status + (dim ? " dim" : "") + (v.id === selected ? " sel" : "") + '" data-id="' + v.id + '"' + style + (dim ? " tabindex=-1" : "") + ' aria-label="' + esc(clipName(v) + ", " + STATUS[v.status]) + '"><b>' + esc(m[1](v)) + "</b>" + (m[2] ? STATUS[v.status] : n(v.duration_sec, 1) + " s") + "</button></td>";
+    }).join("") + "</tr>").join("") + "</tbody></table>";
+}
+
+function bar(label, val, max, text, color) {
+  return '<div class="bar"><span class="muted">' + label + '</span><span class="track"><i style="width:' + Math.max(2, Math.min(100, 100 * val / max)).toFixed(1) + "%;background:" + color + '"></i></span><span>' + text + "</span></div>";
+}
+const acoustics = (v, mx) => bar("Length", v.duration_sec, mx.dur, n(v.duration_sec, 2) + " s", "#e8590c") + bar("Loudness", v.rms_dbfs + 30, 20, n(v.rms_dbfs) + " dB", "#1d4ed8") + bar("Pitch", v.mean_f0_hz, mx.f0, n(v.mean_f0_hz, 0) + " Hz", "#6d28d9");
+
+function suite2() {
+  return D.suite2.map(s => {
+    const t = s.takes.map(i => C[i]), mx = { dur: Math.max(...t.map(v => v.duration_sec)), f0: Math.max(...t.map(v => v.mean_f0_hz)) };
+    return '<div class="card"><h3>' + esc(LANG[s.language_code] + ", " + s.tag) + '</h3><div class="prompt">' + script(s.text) + '</div><div class="spreads"><span class="' + (s.duration_spread_pct >= 15 ? "hot" : "") + '">Length spread <b>' + n(s.duration_spread_sec, 2) + " s (" + n(s.duration_spread_pct) + '%)</b></span><span>Loudness spread <b>' + n(s.rms_spread_db) + " dB</b></span><span>Mean pitch spread <b>" + n(s.f0_spread_hz) + " Hz</b></span><span>Takes with a warning <b>" + s.takes_with_warnings + " of " + t.length + '</b></span></div><div class="takes">' +
+      t.map(v => "<div><b>Take " + v.take + "</b>" + player(v.file, "Take " + v.take) + acoustics(v, mx) + ridLine(v) + "</div>").join("") + "</div></div>";
+  }).join("");
+}
+
+function curve(s) {
+  const W = 1200, H = 170, y = d => 10 + (H - 34) * (-10 - Math.max(-50, Math.min(-10, d))) / 40, x = t => W * t / s.stitched_sec;
+  const pts = s.level_curve_db.map((d, i) => x((i + .5) * s.level_curve_step_sec).toFixed(1) + "," + y(d).toFixed(1)).join(" ");
+  return '<svg id="curve" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Loudness of the stitched monologue over time, with the three places where two pieces were joined marked">' +
+    [-20, -30, -40].map(d => '<line x1="0" x2="' + W + '" y1="' + y(d) + '" y2="' + y(d) + '" stroke="#d5d9e1"/><text x="4" y="' + (y(d) - 4) + '" fill="#4b5160" font-size="12">' + d + " dBFS</text>").join("") +
+    '<polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="' + pts + '"/>' +
+    s.seam_times_sec.map((t, i) => '<line x1="' + x(t) + '" x2="' + x(t) + '" y1="4" y2="' + (H - 20) + '" stroke="#b8420a" stroke-width="2" stroke-dasharray="5 4"/><text x="' + x(t) + '" y="' + (H - 4) + '" fill="#b8420a" font-size="13" text-anchor="middle">Join ' + (i + 1) + ", " + n(t) + " s</text>").join("") +
+    '<line id="head" x1="0" x2="0" y1="0" y2="' + (H - 20) + '" stroke="#16181d" stroke-width="1.5"/></svg>';
+}
+function suite3() {
+  const s = D.suite3, ch = s.chunks.map(i => C[i]), f0 = Math.max(...ch.map(v => v.mean_f0_hz)), cps = Math.max(...ch.map(v => v.chars_per_sec));
+  return '<div class="card"><h3>Joined monologue, ' + n(s.stitched_sec / 60) + " minutes, " + s.total_chars + ' characters</h3><audio id="long" controls preload="metadata" aria-label="Joined monologue" src="/lab-audio/' + s.stitched_file + '"></audio><p class="small muted">Click the chart to jump. The buttons start 3 seconds before each join. A 0.18 s pause sits between pieces, as in Studio.</p><div class="chips" style="margin-bottom:12px">' +
+    s.seam_times_sec.map((t, i) => '<button class="chip" data-seek="' + Math.max(0, t - 3) + '">Hear join ' + (i + 1) + " (" + signed(s.seams[i].edge_level_jump_db) + " dB)</button>").join("") + "</div>" + curve(s) + '<div class="chunks">' +
+    ch.map((v, i) => "<div><b>Piece " + v.chunk + '</b> <span class="muted small">' + v.chars + " characters</span>" + player(v.file, "Piece " + v.chunk) + bar("Loudness", v.rms_dbfs + 30, 20, n(v.rms_dbfs) + " dB", "#1d4ed8") + bar("Pitch", v.mean_f0_hz, f0, n(v.mean_f0_hz, 0) + " Hz", "#6d28d9") + bar("Pace", v.chars_per_sec, cps, n(v.chars_per_sec) + " ch/s", "#e8590c") +
+      '<div class="small muted" style="margin:6px 0">' + (i ? "From piece " + i + ": last 2 s to first 2 s " + signed(s.seams[i - 1].edge_level_jump_db) + " dB, whole piece " + n(s.seams[i - 1].chunk_rms_jump_db) + " dB apart" : "First piece") + '</div><details class="sub" style="margin:6px 0"><summary class="small">Script</summary><div class="small">' + script(v.text) + "</div></details>" + ridLine(v) + "</div>").join("") + "</div></div>";
+}
+function suite4() {
+  return D.suite4.map(p => '<div class="card"><h3>' + esc(p.title) + '</h3><p class="small muted">' + esc(p.note) + '</p><div class="pair">' + p.clips.map(i => { const v = C[i];
+    return "<div><b>" + esc(v.variant) + '</b><div class="prompt">' + script(v.text) + "</div>" + player(v.file, p.title + ", " + v.variant) + '<div class="small"><span class="muted">Heard by speech-to-text:</span> ' + esc(v.transcript || "not transcribed") + '</div><div class="spreads" style="margin:8px 0"><span>Word error <b>' + pct(v.wer) + "</b></span><span>Character error <b>" + pct(v.cer) + "</b></span><span>" + n(v.duration_sec, 2) + " s</span><span>" + n(v.rms_dbfs) + " dB</span><span>" + n(v.mean_f0_hz, 0) + " Hz</span></div>" + ridLine(v) + "</div>"; }).join("") + "</div></div>").join("");
+}
+const finding = f => '<div class="find ' + f.kind + '"><span class="stat">' + esc(f.stat) + '</span> <span class="t">' + esc(f.title) + '</span><div class="d">' + esc(f.detail) + '</div><div class="chips">' + f.clips.map(i => '<button class="chip" data-play="' + i + '">▶ ' + esc(clipName(C[i])) + "</button>").join("") + "</div>" + (f.request_ids[0] ? '<div class="rid" style="margin-top:7px">' + (f.request_ids.length > 1 ? "first request_id " : "request_id ") + esc(f.request_ids[0]) + "</div>" : "") + "</div>";
+
+/* ---------- plain-language summary ---------- */
+const HINDI_VOICE = new Set(["ml-IN", "gu-IN", "od-IN"]);
+function clipCard(id, label, sub, opts = {}) {
+  const v = C[id]; if (!v) return "";
+  const lang = LANG[v.language_code] || v.language_code;
+  const voiceNote = HINDI_VOICE.has(v.language_code) ? " · spoken by a Hindi voice" : "";
+  return '<div class="clip"><div class="lbl">' + esc(label) + '</div><div class="sub">' + esc(sub || (lang + voiceNote)) + (sub && voiceNote ? esc(voiceNote) : "") + "</div>" +
+    (opts.text === false ? "" : '<div class="say">Script: ' + script(v.text) + "</div>") +
+    player(v.file, label) + (opts.extra || "") + "</div>";
+}
+const len = id => n(C[id].duration_sec, 1) + " seconds long";
+
+function summary() {
+  const m = D.meta;
+  const F = [];
+  // 1 whisper
+  F.push('<article class="finding bad" id="f1"><span class="kind">Problem</span><h3><span class="num">1.</span>Whispering often sounds like normal speech</h3>' +
+    "<p>We asked for a whisper with the <em>&lt;whisper&gt;</em> tag. In English, Tamil and Telugu, the whispered line still had the tone of a normal speaking voice, almost the same as the same line with no tag at all. Only Kannada came out as a real whisper, with almost no voice tone, just breath.</p>" +
+    '<p class="listen">Listen: does the English line sound whispered? Then compare it with the Kannada whisper.</p>' +
+    '<div class="cmp three">' +
+      clipCard("s0_en_whisper", "English, no whisper tag", "Normal speech, for comparison") +
+      clipCard("s1_en_whisper_laugh", "English, asked to whisper", "Still sounds like normal speech") +
+      clipCard("s1_kn_whisper_laugh", "Kannada, asked to whisper", "This one really whispers") +
+    "</div>" +
+    '<p class="note">How we checked: a whisper has almost no vocal-cord tone. We measured how much of the whispered sentence had that tone. Each language uses its own voice, so this compares voice-and-language pairs, and each line was recorded once.</p></article>');
+  // 2 louder after laugh
+  F.push('<article class="finding bad" id="f2"><span class="kind">Problem</span><h3><span class="num">2.</span>The voice gets louder after a laugh</h3>' +
+    "<p>In these lines, the first sentence was meant to be whispered, then came a laugh, then a second sentence. In all 11 languages the sentence after the laugh was louder than the whispered one. The jump was biggest in Malayalam, then Kannada and Punjabi. The whisper instruction was never switched off, so the whisper should have carried on after the laugh, but it did not.</p>" +
+    '<p class="listen">Listen: in the Malayalam clip, notice how much louder the voice is after the laugh. Kannada starts as a real whisper, then comes back loud.</p>' +
+    '<div class="cmp">' +
+      clipCard("s1_ml_whisper_laugh", "Malayalam: whisper, laugh, then louder", "Biggest jump after the laugh") +
+      clipCard("s1_kn_whisper_laugh", "Kannada: real whisper, laugh, then louder", "Clear change after the laugh") +
+    "</div></article>");
+  // 3 repeats
+  F.push('<article class="finding bad" id="f3"><span class="kind">Problem</span><h3><span class="num">3.</span>The same line can sound different each time</h3>' +
+    "<p>We sent the same Hindi line, with a shout and a cough, three times without changing anything. The three recordings came out different lengths: " + n(C.s2_hi_shout_cough_take1.duration_sec, 1) + " s, " + n(C.s2_hi_shout_cough_take2.duration_sec, 1) + " s and " + n(C.s2_hi_shout_cough_take3.duration_sec, 1) + " s. Across the four lines we repeated, lengths varied by 6% to 27%.</p>" +
+    '<p class="listen">Listen to the three takes in a row and notice the pacing and the cough.</p>' +
+    '<div class="cmp three">' +
+      ["s2_hi_shout_cough_take1", "s2_hi_shout_cough_take2", "s2_hi_shout_cough_take3"].map((id, i) => clipCard(id, "Take " + (i + 1), len(id), { text: i === 0 })).join("") +
+    "</div>" +
+    '<p class="note">Script for all three takes: ' + script(C.s2_hi_shout_cough_take1.text) + "</p></article>");
+  // 4 laugh length
+  F.push('<article class="finding bad" id="f4"><span class="kind">Problem</span><h3><span class="num">4.</span>The same laugh takes very different amounts of time</h3>' +
+    "<p>The same kind of line, with a laugh in the middle, left a gap of about 3.6 seconds around the laugh in Hindi, but only about 1.4 seconds in Kannada. For timing a scene, the length of a sound effect has to be checked clip by clip.</p>" +
+    '<p class="listen">Listen for how long the laugh and the pause around it last.</p>' +
+    '<div class="cmp">' +
+      clipCard("s1_hi_whisper_laugh", "Hindi: long laugh break (about 3.6 s)", "Whole clip " + len("s1_hi_whisper_laugh")) +
+      clipCard("s1_kn_whisper_laugh", "Kannada: short laugh break (about 1.4 s)", "Whole clip " + len("s1_kn_whisper_laugh")) +
+    "</div></article>");
+  // 5 conflicting tags
+  F.push('<article class="finding bad" id="f5"><span class="kind">Problem</span><h3><span class="num">5.</span>Two emotions on one line: one is quietly dropped</h3>' +
+    "<p>One Hindi line asked for both <em>&lt;angry&gt;</em> and <em>&lt;shout&gt;</em>. The model kept only <em>&lt;shout&gt;</em> and said so in a warning, but it still returned the audio as a success. This happened in 1 of 73 clips, the only clip that stacked two emotions. Use one emotion per sentence.</p>" +
+    '<p class="listen">Listen to the line that asked for angry and shouting together.</p>' +
+    '<div class="cmp">' + clipCard("s1_hi_angry_shout_cough", "Hindi: angry + shout, only shout kept", "Warning: conflicting tags resolved to shout") + "</div></article>");
+
+  const G = [];
+  G.push('<article class="finding good" id="g1"><span class="kind">Worked well</span><h3><span class="num">6.</span>Laughs, sighs, cries and coughs landed in the right place</h3>' +
+    "<p>All 49 sound effects we asked for ([LAUGH], [SIGH], [CRY], [COUGH]) produced a sound where the tag was, and none were read aloud as words. Whether each one sounds like a convincing laugh or cry is for your ears to judge.</p>" +
+    '<p class="listen">Listen for the cry in the middle of this Hindi line.</p>' +
+    '<div class="cmp">' + clipCard("s1_hi_cry", "Hindi: a cry between two sentences", "") + clipCard("s1_en_cough", "English: a cough in the line", "") + "</div></article>");
+  G.push('<article class="finding good" id="g2"><span class="kind">Worked well</span><h3><span class="num">7.</span>Hinglish, Tanglish and romanised text were read correctly</h3>' +
+    "<p>Hindi and Tamil lines written in English letters, and lines mixing in English words, came back with every word right when we ran them through Sarvam speech-to-text (10 of 10 clips). Speech-to-text can guess a mispronounced word from context, so this shows the words are understandable, not that the accent is perfect.</p>" +
+    '<p class="listen">Listen to the same Hindi line in Hindi script and in English letters.</p>' +
+    '<div class="cmp">' + clipCard("s4_p1_native", "Hindi written in Hindi script", "") + clipCard("s4_p1_roman", "Same Hindi written in English letters", "") + "</div></article>");
+  G.push('<article class="finding good" id="g3"><span class="kind">Worked well</span><h3><span class="num">8.</span>Long scenes stayed even where they were split</h3>' +
+    "<p>Each request can take at most 500 characters, so a long monologue is split into pieces and joined. In our one test monologue, the joins did not cause a noticeable jump in loudness, speed or pitch. This was one monologue in one English voice.</p>" +
+    '<p class="listen">Listen to the full joined monologue (about ' + n(D.suite3.stitched_sec / 60, 1) + ' minutes). The detailed section below has buttons that jump to each join.</p>' +
+    '<div class="cmp">' + '<div class="clip"><div class="lbl">Full joined monologue, English</div><div class="sub">Four pieces joined together</div><audio controls preload="metadata" aria-label="Full joined monologue" src="/lab-audio/' + esc(D.suite3.stitched_file) + '"></audio></div></div></article>');
+  G.push('<article class="finding good" id="g4"><span class="kind">Worked well</span><h3><span class="num">9.</span>Shouting sounds like shouting</h3>' +
+    "<p>With the <em>&lt;shout&gt;</em> tag, the English and Hindi voices spoke in a clearly higher voice than the same line without the tag.</p>" +
+    '<p class="listen">Listen to the English line without and with the shout tag.</p>' +
+    '<div class="cmp">' + clipCard("s0_en_shout", "English, no shout tag", "Normal speech") + clipCard("s1_en_shout", "English, asked to shout", "Higher, more urgent voice") + "</div></article>");
+
+  return '<section class="hero"><h1>Beta Lab: testing Sarvam\'s latest text-to-speech model</h1>' +
+    '<p class="lead">We tested Sarvam\'s latest TTS model across 11 Indian languages to find where it doesn\'t follow instructions, such as "whisper", "shout" or "laugh here". Below are the main findings, each with audio you can play and compare.</p>' +
+    '<ol class="steps"><li><b>1. What we did</b>We sent ' + m.clips + " short drama lines in 11 languages, with emotion tags like whisper and shout, and sound tags like laugh and cry.</li>" +
+    "<li><b>2. What we checked</b>We measured each clip and listened for whether the tag was followed. Some clips were also checked with Sarvam speech-to-text.</li>" +
+    "<li><b>3. What we found</b>Five problems, mostly with whispering and consistency, and four things that worked well.</li></ol>" +
+    '<ul class="toc" aria-label="Findings"><li><a href="#f1">1. Whispering</a></li><li><a href="#f2">2. Louder after a laugh</a></li><li><a href="#f3">3. Different each time</a></li><li><a href="#f4">4. Laugh length</a></li><li><a href="#f5">5. Two emotions</a></li><li><a href="#g1">6–9. What worked well</a></li><li><a href="#wikitamil">New Tamil test: Wikisource story</a></li><li><a href="#longscenes">Long scenes: Tamil, Telugu, Kannada</a></li><li><a href="#details">Detailed data</a></li></ul></section>' +
+    '<h2>Problems found</h2>' + F.join("") +
+    "<h2>What worked well</h2>" + G.join("") +
+    '<h2>Please keep in mind</h2><div class="caveats"><ul>' +
+    "<li>Most tests were run only once per line, so a single clip may not show how the model usually behaves. Only four lines were repeated, three times each.</li>" +
+    "<li>Malayalam, Gujarati and Odia were spoken by a Hindi voice, because we used a Hindi voice for those three languages.</li>" +
+    "<li>Each language used a different voice, so a difference between languages may be a difference between voices.</li>" +
+    "<li>The test lines were not reviewed by native speakers of every language.</li></ul></div>";
+}
+
+function detailsArea() {
+  const m = D.meta, k = D.calls, t = D.thresholds, s1 = Object.values(C).filter(v => v.suite === 1), tags = [...new Set(s1.map(v => v.tag))];
+  const nFlag = s1.filter(v => v.status !== "ok").length;
+  return '<h2 id="details">Detailed data</h2><p class="muted">Numbers, request IDs, every clip, and downloads are here for anyone who wants to dig in.</p>' +
+    '<details class="block"><summary>Downloads <span class="hint">Report and full data</span></summary><div class="inner"><p>' + m.clips + " clips, " + m.languages + " languages, " + n(m.audio_sec / 60) + " minutes of audio. " + k.tts_attempts + " TTS calls, " + (k.tts_errors || "no") + " errors. Median response " + n(m.latency_median_ms / 1000) + " s, slowest " + n(m.latency_max_ms / 1000) + ' s.</p><div class="dl"><a class="btn primary" href="/api/lab/report.md">Download report (Markdown)</a><a class="btn" href="/api/lab/results?download=true">Download data (JSON)</a></div></div></details>' +
+    '<details class="block"><summary>Original findings with measurements and request IDs <span class="hint">Technical wording</span></summary><div class="inner"><div class="cols"><div class="card"><h3>Problems found</h3>' + D.findings.filter(f => f.kind === "ugly").map(finding).join("") + '</div><div class="card"><h3>What held up</h3>' + D.findings.filter(f => f.kind === "good").map(finding).join("") + "</div></div></div></details>" +
+    '<details class="block"><summary>Every tag in 11 languages <span class="hint">Grid of all clips</span></summary><div class="inner"><p class="muted">One take per cell. ' + nFlag + " of " + s1.length + ' cells have a flag or an API warning. Pick a cell to play it. Dashed cells were not tested.</p><div class="controls"><label>Language <select id="fLang"><option value="">All</option>' + Object.entries(LANG).map(([c, l]) => '<option value="' + c + '">' + l + "</option>").join("") + '</select></label><label>Tag <select id="fTag"><option value="">All</option>' + tags.map(x => "<option>" + esc(x) + "</option>").join("") + '</select></label><label>Show <select id="fMetric">' + Object.entries(METRIC).map(([c, x]) => '<option value="' + c + '">' + x[0] + "</option>").join("") + '</select></label><label><input type="checkbox" id="fFlag"> Only flags and warnings</label></div><div class="s1"><div class="scroll" id="matrix"></div><div class="card detail" id="detail" aria-live="polite"></div></div></div></details>' +
+    '<details class="block"><summary>Same request, three takes <span class="hint">Consistency</span></summary><div class="inner"><p class="muted">Each line was sent three times with nothing changed. Bars compare the takes within a line.</p><div class="stack">' + suite2() + "</div></div></details>" +
+    '<details class="block"><summary>Long scenes across the 500-character limit <span class="hint">Joins between pieces</span></summary><div class="inner"><p class="muted">One monologue, split where Studio splits it, spoken by one voice. Inside a piece, loudness typically moves ' + n(D.suite3.within_chunk_jump_median_db) + " dB between 2-second steps, and at most " + n(D.suite3.within_chunk_jump_max_db) + ' dB.</p><div class="stack">' + suite3() + "</div></div></details>" +
+    '<details class="block"><summary>Native script, romanised and code-mixed <span class="hint">Hinglish, Tanglish, names</span></summary><div class="inner"><p class="muted">Each clip went through Sarvam speech-to-text and was compared with the script. Speech-to-text can fix a mispronunciation from context, so listen for accent.</p><div class="stack">' + suite4() + "</div></div></details>" +
+    '<details class="block"><summary>How this was measured, and its limits</summary><div class="inner"><ul><li>Pitch uses autocorrelation on 40 ms frames, 75 to 500 Hz. Voiced means the share of audible frames with a clear pitch. Silence means frames below ' + t.silence_dbfs + " dBFS.</li><li>A cell is flagged when a whispered line is at least " + pct(t.whisper_voiced_ratio) + " voiced, the voice is at least " + t.level_jump_db + " dB louder after the sound tag, the tag slot is over " + t.long_slot_sec + " s, the clip is under 0.8 s or over 60% silent, a tag word is read aloud, or samples clip. These limits are our judgement.</li><li>The sound tag slot comes from aligning the script to the audio. It shows that a sound is there, not that it is a convincing laugh, cry, sigh or cough. Emotion tags such as confused and lust have no reliable automatic check. Use your ears.</li><li>Voices differ by language, so a language difference may be a voice difference. Malayalam, Gujarati and Odia used a Hindi voice.</li><li>Suite 1 speech-to-text ran on clips joined by language and skipped some clips. " + k.stt_attempts + " speech-to-text calls were made and " + k.stt_errors + " failed; the report lists why.</li><li>Test lines were not checked by native speakers of every language. All voices are AI-generated.</li></ul></div></details>";
+}
+
+const LS_SCRIPTS = {"ta": ["நான் தாத்தாவின் வீட்டிற்கு வந்த இரவு மழை பெய்தது. கதவு திறந்திருந்தது. விளக்குகள் அணைந்திருந்தன. நான் என் பையுடன் அங்கே நின்றுகொண்டு, பழைய தகர கூரையிலிருந்து தண்ணீர் ஓடுவதை கேட்டேன். இங்கு பதினொரு ஆண்டுகளாக யாரும் வசிக்கவில்லை. அதைத்தான் அவர்கள் என்னிடம் நிலையத்தில் சொன்னார்கள், அதையே நானும் நம்பினேன். <whisper> ஆனால் மேஜையில் ஒரு தேநீர் கோப்பை இருந்தது. அது இன்னும் சூடாகவே இருந்தது. நான் அதை இரண்டு முறை தொட்டேன், ஏனென்றால் என் சொந்தக் கையை நான் நம்பவில்லை.", "<whisper> எனக்கு மேலே எங்கோ ஒரு மரத்தாலான தரைப்பலகை நகர்ந்தது. பிறகு இன்னொன்று. மெதுவாக, யாரோ ஒருவர் கேட்காமல் இருக்க மிகவும் முயற்சிப்பது போல் இருந்தது. நான் மூச்சை அடக்கி பத்து வரை எண்ணினேன். <fear> பிறகு என் தலைக்கு மேலே காலடிச் சத்தம் நின்றது! நான் ஓட விரும்பினேன். என் கால்கள் எனக்குக் கீழ்ப்படியவில்லை. படிக்கட்டுகள் இருட்டாக இருந்தன, சுவிட்ச் வேலை செய்யவில்லை, யாரோ சுவாசிப்பதை நான் கேட்க முடிந்தது! நான் கூப்பிட்டேன், ஆனால் என் குரல் மிகவும் சிறியதாக இருந்தது, எனக்கே கேட்கவில்லை.", "<fear> என் பின்னால் இருந்த கதவு தானாகவே மூடிக்கொண்டது. நான் திரும்பத் திரும்ப கைப்பிடியை இழுத்தேன், அது நகரவே இல்லை! <angry> அதனால் நான் திரும்பிப் பார்த்தேன். பயந்து பயந்து எனக்கு சலிச்சு போச்சு. நீ யார்? இது என் குடும்பத்தினரின் வீடு! உனக்கு இங்கே இருக்க எந்த உரிமையும் இல்லை! கீழே வந்து உன் முகத்தைக் காட்டு! நான் இனி இந்த இடத்தை விட்டு போக மாட்டேன், இன்றிரவு இல்லை, என்றைக்கும் இல்லை! நான் பேசுவது உனக்குக் கேட்கிறதா? நான் எல்லாவற்றையும் இழந்துவிட்டேன், இந்த வீட்டையும் இழக்க மாட்டேன்!", "<sad> இருட்டிலிருந்து ஒரு மிகவும் வயதான குரல் எனக்கு பதிலளித்தது. அது என் பெயரைச் சொன்னது, சிறிய பெயர், அவர் மட்டுமே பயன்படுத்திய பெயர். [SIGH] அவர் இத்தனை வருஷமா காத்துட்டு இருந்தார், அவங்க உயிரோட இருக்காங்கன்னு யாருமே என்கிட்ட சொல்லல. ஈரமான தரையில் நான் உட்கார்ந்தேன், என்னால் ஒரு வார்த்தை கூட பேச முடியவில்லை. வெளியே, பழைய தகர கூரையின் மீது மழை பெய்துகொண்டே இருந்தது. அவர் ஒவ்வொரு படியாகப் படிகளில் இறங்கி வந்தார், சுவரில் பிடித்துக் கொண்டு, முன்பு செய்தது போலவே என் தலையில் கை வைத்தார்.", "<happy> நீ தாமதமாக வந்துவிட்டாய் என்று அவர் கூறினார். உங்க டீ குளிர்ந்து போகுது. நான் சிரித்தேன், அழுதேன், அதையெல்லாம் குடித்தேன்."], "te": ["నేను మా తాతయ్య ఇంటికి తిరిగి వచ్చిన రాత్రి వర్షం పడుతోంది. గేటు తెరిచి ఉంది. దీపాలు ఆపివేయబడ్డాయి. నేను నా సంచితో అక్కడ నిలబడి, పాత రేకు పైకప్పు నుండి నీరు కారడం విన్నాను. పదకొండు సంవత్సరాలుగా ఇక్కడ ఎవరూ నివసించలేదు. స్టేషన్‌లో వారు నాకు చెప్పింది అదే, నేను నమ్మింది అదే. <whisper> కానీ టేబుల్ మీద ఒక కప్పు టీ ఉంది. ఇంకా వెచ్చగానే ఉంది. నా చేతిని నేను నమ్మలేక రెండుసార్లు తాకి చూశాను. నాకు పైన ఎక్కడో, ఒక చెక్క ఫ్లోర్‌బోర్డ్ కదిలింది. ఆపై మరొకటి.", "<whisper> నెమ్మదిగా, ఎవరైనా వినబడకుండా ఉండటానికి చాలా ప్రయత్నిస్తున్నట్లుగా. నేను ఊపిరి బిగబట్టి పది వరకు లెక్కపెట్టాను. <fear> ఆపై అడుగుల చప్పుడు ఆగిపోయింది, సరిగ్గా నా తల పైన! నాకు పరిగెత్తాలని ఉంది. నా కాళ్ళు నా మాట వినలేదు. మెట్లు చీకటిగా ఉన్నాయి, స్విచ్ పనిచేయలేదు, మరియు ఎవరో ఊపిరి పీల్చుకుంటున్న శబ్దం వినబడింది! నేను పిలిచాను, కానీ నా గొంతు ఎంత చిన్నగా వచ్చిందంటే అది నాకే సరిగా వినబడలేదు. నా వెనుక ఉన్న తలుపు వాటంతట అదే మూసుకుపోయింది. నేను మళ్ళీ మళ్ళీ హ్యాండిల్ లాగాను, అది కదలలేదు!", "<angry> కాబట్టి నేను వెనక్కి తిరిగాను. భయపడుతూ ఉండడం నాకు విసుగు తెప్పించింది. మీరెవరు? ఇది మా కుటుంబం ఇల్లు! ఇక్కడ ఉండటానికి నీకు హక్కు లేదు! దిగువకు వచ్చి నీ ముఖం చూపించు! నేను ఈ స్థలాన్ని మళ్ళీ వదిలి వెళ్ళను, ఈ రాత్రి కాదు, ఎప్పటికీ కాదు! నేను చెప్పేది నీకు వినపడుతోందా? నేను మిగతావన్నీ పోగొట్టుకున్నాను, ఈ ఇల్లు కూడా పోగొట్టుకోను! <sad> చీకటి నుండి ఒక చాలా పాత గొంతు నాకు సమాధానమిచ్చింది. అది నా పేరును, చిన్న పేరును, అతను మాత్రమే ఉపయోగించే పేరును చెప్పింది.", "<sad> [SIGH] అతను ఇన్నేళ్లుగా ఎదురు చూస్తూ ఉంది, అతను బతికున్నాడని ఎవరూ నాకు చెప్పలేదు. నేను తడి నేల మీద కూర్చున్నాను, ఒక్క మాట కూడా మాట్లాడలేకపోయాను. బయట, పాత తగడ పైకప్పు మీద వర్షం పడుతూనే ఉంది. అతను గోడను పట్టుకుని మెట్ల మీదుగా ఒక్కో మెట్టు దిగుతూ, ఇంతకు ముందులాగే నా తలపై చేయి వేశాడు. <happy> నువ్వు ఆలస్యంగా వచ్చావు, అని అతను అన్నాడు. నీ టీ చల్లబడుతోంది. మరియు నేను నవ్వాను, మరియు నేను ఏడ్చాను, మరియు నేను దానినంతా తాగేశాను."], "kn": ["ನಾನು ನನ್ನ ಅಜ್ಜನ ಮನೆಗೆ ವಾಪಸ್ ಬಂದ ರಾತ್ರಿ ಮಳೆ ಬರುತ್ತಿತ್ತು. ಗೇಟು ತೆರೆದಿತ್ತು. ದೀಪಗಳು ಆಫ್ ಆಗಿದ್ದವು. ನಾನು ನನ್ನ ಚೀಲದೊಂದಿಗೆ ಅಲ್ಲಿ ನಿಂತು, ಹಳೆಯ ತಗಡಿನ ಛಾವಣಿಯ ಮೇಲೆ ನೀರು ಹರಿಯುವುದನ್ನು ಕೇಳುತ್ತಿದ್ದೆ. ಹನ್ನೊಂದು ವರ್ಷಗಳಿಂದ ಇಲ್ಲಿ ಯಾರೂ ವಾಸವಾಗಿರಲಿಲ್ಲ. ಅದನ್ನೇ ಅವರು ನಿಲ್ದಾಣದಲ್ಲಿ ನನಗೆ ಹೇಳಿದರು, ಮತ್ತು ಅದನ್ನೇ ನಾನು ನಂಬಿದೆ. <whisper> ಆದರೆ ಮೇಜಿನ ಮೇಲೆ ಒಂದು ಕಪ್ ಚಹಾ ಇತ್ತು. ಇನ್ನೂ ಬೆಚ್ಚಗಿತ್ತು. ನಾನು ಅದನ್ನು ಎರಡು ಬಾರಿ ಮುಟ್ಟಿದೆ, ಏಕೆಂದರೆ ನನಗೆ ನನ್ನ ಕೈಯನ್ನೇ ನಂಬಿಕೆ ಇರಲಿಲ್ಲ. ನನ್ನ ತಲೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಎಲ್ಲೋ ಒಂದು ಮರದ ಹಲಗೆ ಚಲಿಸಿತು. ನಂತರ ಇನ್ನೊಂದು.", "<whisper> ನಿಧಾನವಾಗಿ, ಯಾರೋ ಕೇಳಿಸದಂತೆ ಬಹಳ ಪ್ರಯತ್ನಿಸುತ್ತಿರುವಂತೆ. ನಾನು ಉಸಿರು ಬಿಗಿಹಿಡಿದು ಹತ್ತರವರೆಗೆ ಎಣಿಸಿದೆ. <fear> ಮತ್ತು ನಂತರ ಹೆಜ್ಜೆಗಳು ನಿಂತವು, ನನ್ನ ತಲೆಯ ಮೇಲೆಯೇ! ನಾನು ಓಡಬೇಕೆನಿಸಿತು. ನನ್ನ ಕಾಲುಗಳು ನನ್ನ ಮಾತನ್ನು ಕೇಳುತ್ತಿರಲಿಲ್ಲ. ಮೆಟ್ಟಿಲುಗಳು ಕತ್ತಲಾಗಿದ್ದವು, ಮತ್ತು ಸ್ವಿಚ್ ಕೆಲಸ ಮಾಡಲಿಲ್ಲ, ಮತ್ತು ಯಾರೋ ಉಸಿರಾಡುತ್ತಿರುವುದು ನನಗೆ ಕೇಳಿಸಿತು! ನಾನು ಕೂಗಿದೆ, ಆದರೆ ನನ್ನ ಧ್ವನಿ ಎಷ್ಟು ಸಣ್ಣದಾಗಿ ಹೊರಬಂದಿತೆಂದರೆ ನನಗೇ ಕೇಳಿಸಲಿಲ್ಲ. ನನ್ನ ಹಿಂದಿನ ಬಾಗಿಲು ತಾನಾಗಿಯೇ ಮುಚ್ಚಿತು. ನಾನು ಮತ್ತೆ ಮತ್ತೆ ಹಿಡಿಕೆಯನ್ನು ಎಳೆದರೂ ಅದು ಕದಲಲಿಲ್ಲ!", "<angry> ಆದ್ದರಿಂದ ನಾನು ತಿರುಗಿದೆ. ನಾನು ಹೆದರಿ ಹೆದರಿ ಸುಸ್ತಾಗಿದ್ದೆ. ನೀವು ಯಾರು? ಇದು ನನ್ನ ಕುಟುಂಬದ ಮನೆ! ಇಲ್ಲಿರಲು ನಿನಗೆ ಯಾವುದೇ ಹಕ್ಕಿಲ್ಲ! ಬನ್ನಿ ಮತ್ತು ನಿಮ್ಮ ಮುಖವನ್ನು ನನಗೆ ತೋರಿಸಿ! ನಾನು ಮತ್ತೆ ಈ ಸ್ಥಳವನ್ನು ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ, ಇವತ್ತು ರಾತ್ರಿ ಅಲ್ಲ, ಎಂದಿಗೂ ಅಲ್ಲ! ನಾನು ಹೇಳುವುದು ನಿನಗೆ ಕೇಳಿಸುತ್ತಿದೆಯೇ? ನಾನು ಬೇರೆ ಎಲ್ಲವನ್ನೂ ಕಳೆದುಕೊಂಡಿದ್ದೇನೆ, ಮತ್ತು ನಾನು ಈ ಮನೆಯನ್ನೂ ಕಳೆದುಕೊಳ್ಳುವುದಿಲ್ಲ! <sad> ಮತ್ತು ಕತ್ತಲೆಯಿಂದ ಬಹಳ ಹಳೆಯ ಧ್ವನಿಯೊಂದು ನನಗೆ ಉತ್ತರಿಸಿತು. ಅದು ನನ್ನ ಹೆಸರನ್ನು ಹೇಳಿತು, ಸಣ್ಣ ಹೆಸರು, ಅವನು ಮಾತ್ರ ಬಳಸುತ್ತಿದ್ದ ಹೆಸರು.", "<sad> [SIGH] ಅವನು ಇಷ್ಟು ವರ್ಷ ಕಾಯುತ್ತಿದ್ದನು, ಮತ್ತು ಅವನು ಬದುಕಿದ್ದಾನೆಂದು ಯಾರೂ ನನಗೆ ಹೇಳಲಿಲ್ಲ. ನಾನು ಒದ್ದೆಯಾದ ನೆಲದ ಮೇಲೆ ಕುಳಿತೆ, ಮತ್ತು ನನಗೆ ಒಂದು ಮಾತು ಕೂಡಾ ಹೇಳಲಾಗಲಿಲ್ಲ. ಹೊರಗೆ, ಹಳೆಯ ತಗಡಿನ ಛಾವಣಿಯ ಮೇಲೆ ಮಳೆ ಬೀಳುತ್ತಲೇ ಇತ್ತು. ಅವನು ಗೋಡೆಯನ್ನು ಹಿಡಿದುಕೊಂಡು ಮೆಟ್ಟಿಲುಗಳನ್ನಿಳಿದನು, ಮತ್ತು ಅವನು ಮೊದಲಿನಂತೆ ನನ್ನ ತಲೆಯ ಮೇಲೆ ಕೈ ಇಟ್ಟನು. <happy> ನೀನು ತಡವಾಗಿ ಬಂದಿದ್ದೀಯಾ ಎಂದು ಅವನು ಹೇಳಿದ. ನಿಮ್ಮ ಟೀ ತಣ್ಣಗಾಗುತ್ತಿದೆ. ಮತ್ತು ನಾನು ನಕ್ಕೆ, ಮತ್ತು ನಾನು ಅತ್ತೆನು, ಮತ್ತು ನಾನು ಎಲ್ಲವನ್ನೂ ಕುಡಿದೆ."]};
+
+/* ---------- long scenes in Tamil, Telugu and Kannada ---------- */
+const lsClip = (file, label, sub) => '<div class="clip"><div class="lbl">' + esc(label) + '</div>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + player(file, label) + '</div>';
+
+function wikiTamil() {
+  const clip = (file, label, sub) => '<div class="clip"><div class="lbl">' + esc(label) + '</div>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + player(file, label) + '</div>';
+  return '<section id="wikitamil"><h2>New Tamil test: a story written in Tamil</h2>' +
+    '<p class="lead">This is the current Tamil long-scene test. The text is a continuous scene from <cite>ஒரு நாள் கழிந்தது</cite> by Pudhumaipithan, first published in Manikkodi on 15 January 1937. It was taken from Tamil Wikisource, unchanged apart from page-break marks. The author died in 1948, so the story is in the public domain in India.</p>' +
+    '<p>Source: <a href="https://ta.wikisource.org/w/index.php?title=%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D,_%E0%AE%AE%E0%AF%81%E0%AE%B4%E0%AF%81%E0%AE%B5%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AF%8D/%E0%AE%92%E0%AE%B0%E0%AF%81_%E0%AE%A8%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AE%B4%E0%AE%BF%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%A4%E0%AF%81&amp;oldid=1737729">Tamil Wikisource, revision 1737729</a>. Voice gokul_ta_narration, the same Tamil voice as the earlier test. The approved passage includes both dialogue and narration, and emotion and sound tags were added without changing any words.</p>' +
+    '<div class="fix"><b>Listener feedback, the main finding:</b> A Tamil listener said the audio did not flow well. The emotions were okay, but it sounded weird, the intonation was wrong, and the stress fell on the wrong syllables. The automated transcript checks missed this. They showed the words were understandable, not whether the speech flowed or the stress was right.</div>' +
+    '<div class="cmp">' + clip('W_ta_stitched.wav', 'Full Tamil scene from Wikisource', '5 pieces joined · 2 min 14 s · 1,868 characters') + '</div>' +
+    '<h3 class="subh">Comparison: same first piece, one change at a time</h3>' +'<p>Piece 1 of this story, 28.7 seconds in the original. The first clip is the original audio. The second uses the same voice, gokul_ta_narration, with the emotion tags removed and the words unchanged. The third keeps the original tagged text and changes only the voice, to aravind_ta_suspense. These clips have not been judged by listening here.</p>' +'<div class="cmp">' +clip('W_ta_chunk1.wav', 'Original: gokul_ta_narration, with emotion tags', '28.7 s · piece 1 of the full scene') +clip('W_ta_chunk1_untagged.wav', 'Same voice, no emotion tags', '27.7 s · gokul_ta_narration') +clip('W_ta_chunk1_aravind.wav', 'Different voice, original tags kept', '28.5 s · aravind_ta_suspense') +'</div>' +'<ul>' +'<li>Speech-to-text on both new clips still recovered the words, with the same kind of dialect spelling changes as before. That does not measure flow, intonation, or stress.</li>' +'<li>Measured pauses of at least 0.25 seconds: original 13 pauses, 4.36 seconds in total; same voice without tags, 12 pauses, 4.52 seconds; other voice, 11 pauses, 4.91 seconds. Pause counts alone do not show whether the speech flows.</li>' +'</ul>' +
+    '<h3 class="subh">Standard Tamil comparison</h3>' +'<p>One clip of a public-domain passage written in standard Tamil, from <cite>பொங்கலோ பொங்கல்</cite> by டாக்டர் ரா. பி. சேதுப்பிள்ளை in <cite>தமிழின்பம்</cite>. Voice gokul_ta_narration, no emotion tags, same settings as the untagged spoken-Tamil clip above. The source text is unchanged, including two stray apostrophes. Source: <a href="https://ta.wikisource.org/w/index.php?title=%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D/%E0%AE%AA%E0%AF%8A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AF%8B_%E0%AE%AA%E0%AF%8A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AF%8D&amp;oldid=1229836">Tamil Wikisource, revision 1229836</a>. The author died in 1961, so the work is in the public domain in India.</p>' +'<div class="fix"><b>Listener feedback:</b> A listener said the audio continued without a pause at "காலமும் இனியகாலம்; கார் உலாவும் வானமும்". The same listener said புடைவை was pronounced wrong. The submitted text had a normal space after every semicolon, including "இனியகாலம்; கார்". These are listening notes, not automated measurements.</div>' +'<div class="cmp">' + clip('W_ta_pongal.wav', 'Standard Tamil: Pongal passage, no emotion tags', '34.3 s · gokul_ta_narration') + '</div>' +'<div class="prompt">' + "தமிழ் நாட்டிலே பல சாதிகள் உண்டு; பல சமயங்கள் உண்டு. ஆயினும், தமிழர் அனைவருக்கும் பொங்கல் நாள் ஒரு புனித நாள். அந்த நாளில், வீடு&#x27; தோறும் சுதையின் விளக்கம்; வீதிதோறும் மங்கல முழக்கம்; &#x27;பொங்கலோ பொங்கல் என்பதே எங்கும் பேச்சு.<br><br>பொங்கல் விழா நடைபெறும் காலமும் இனியகாலம்; கார் உலாவும் வானமும், நீர் உலாவும் ஏரியும் கருணை காட்டும் காலம்; இயற்கை அன்னை பசுமையான புடைவை உடுத்து, பன்னிறப் பூக்களைச் சூடி, இனிய காயும், கனியும் கரும்பும் அணிந்து இன்பக் காட்சி தருங்காலம்." + '</div>' +'<ul>' +'<li>Speech-to-text recovered the passage. Differences were spacing and spelling, such as தமிழ் நாட்டிலே written as தமிழ்நாட்டிலே, and மங்கல written as மங்கள. No sentence was skipped or repeated.</li>' +'<li>Measured pauses of at least 0.25 seconds: 10 pauses, 3.58 seconds in total, longest 0.64 seconds, over 34.3 seconds. The untagged spoken-Tamil clip had 12 pauses, 4.52 seconds in total, over 27.7 seconds. Pause counts alone do not show whether the speech flows.</li>' +'</ul>' +
+    '<h3 class="subh">What the measurements show</h3>' +
+    '<ul>' +
+    '<li>Speech-to-text (saaras:v4) found no skipped or repeated words. Most differences are the transcript writing dialect spellings in a more standard form, such as குடுக்க written as கொடுக்க, and எறங்கி written as இறங்கி.</li>' +
+    '<li>The amount ரூ.2.5.4 was transcribed as ₹2.54 in the longer piece. A separate transcript of just that part came back as ரூ 2.5.4 ஆச்சு. The longer transcript therefore does not show that the amount was misread. How it was spoken still needs listening.</li>' +
+    '<li>Loudness at the four joins changed by +1.1, +1.8, +1.8 and +0.2 dB, comparing the last 2 seconds of one piece with the first 2 seconds of the next. Pauses at the joins were 0.42 to 0.44 seconds, including the 0.18 second gap added between pieces.</li>' +
+    '<li>Pitch was lower in the sad parts (median 106, 121 and 133 Hz) than in the angry parts (about 210 to 269 Hz). The happy ending was 248 Hz, close to the angry parts, so pitch alone does not separate happy from angry here.</li>' +
+    '<li>The [SIGH] slot lasted 0.99 seconds. It was quieter than the speech after it (−22.1 dB versus −13.8 dB) and mostly unvoiced. The transcript does not show whether a sigh is audible. That needs listening.</li>' +
+    '<li>All 5 speech requests succeeded with no warnings. Only a few single samples reached full scale.</li>' +
+    '</ul>' +
+    '<p class="note">Speech-to-text can guess a word from context, so a matching transcript shows the words are understandable. It does not prove every word is pronounced perfectly.</p>' +
+    '<details class="block"><summary>The five pieces and the approved script</summary><div class="inner"><div class="cmp">' +
+    clip('W_ta_chunk1.wav', 'Piece 1', '28.7 s') + clip('W_ta_chunk2.wav', 'Piece 2', '28.4 s') + clip('W_ta_chunk3.wav', 'Piece 3', '28.5 s') + clip('W_ta_chunk4.wav', 'Piece 4', '31.1 s') + clip('W_ta_chunk5.wav', 'Piece 5', '16.4 s') +
+    '</div><div class="prompt"><b>Piece 1.</b> &lt;angry&gt; "தீப்பெட்டி எங்கடீ?" என்றார் முருகதாசர்.<br><br>&lt;sad&gt; "கடைக்காரன் குடுக்கமாட்டேங்கறான். அப்பா!"<br><br>&lt;angry&gt; "குடுக்காதெ போனா நேரே வீட்டுக்கு வாரது! இங்கே என்ன இருப்பு?"<br><br>&lt;confused&gt; "அப்படிக் கேளுங்க சாமி! நம்ம கொளந்தென்னு மெரட்டாமே சொல்லிப் பாத்தேனுங்க. வீட்டுக்கு வண்டியிலே கொண்டாந்து வுடணுமுண்ணு மொண்டி பண்ணுதுங்க. எனக்குக் காலுலே சுளுக்கு. அந்தச் சின்னாம்பயலே காணும்..." என்று நீட்டிக் கொண்டே போனான் ரிக்ஷாக்காரன்.</div><div class="prompt"><b>Piece 2.</b> &lt;sad&gt; "அப்பா, அவன் பங்கஜத்தே மாத்ரம் கூட்டிக்கிட்டே போரானே!" என்றாள் அலமு. பங்கஜம் எதிர்வீட்டு சப்ரிஜிஸ்திரார் குழந்தை. அது ரிக்ஷாவிலும் போகும், மோட்டாரிலும் போகும்! அந்த விஷயம் ரிக்ஷாவுக்குத்தான் புரியுமா, குழந்தைக்குத்தான் புரியுமா?<br><br>&lt;angry&gt; "அலமு! ராத்திரிலே கொழந்தைகள் ரிக்ஷாவிலே போகப்படாதுடீ! எறங்கி வா!" என்று குழந்தையைத் தூக்கிக் கொண்டு வாடிக்கைக் கடைக்காரனிடம் சென்றார் முருகதாசர்.</div><div class="prompt"><b>Piece 3.</b> &lt;angry&gt; பிள்ளையவர்கள் கடையை எட்டு முன்பே கடைக்காரன், "சாமி! இந்த மாதிரியிருந்தா கட்டுமா? போன மாசத்திலே தீர்க்கலியே! நானும் சொல்லிச் சொல்லிப் பார்த்தாச்சு. பாக்கியை முடிச்சு, கணக்கெத் தீர்த்துடுங்க! எனக்குக் குடுத்துக் கட்டாது. நான் பொளைக்க வந்தவன்!" என்றான்.<br><br>&lt;angry&gt; "நானும் பிழைக்க வந்தவன் தான். எல்லாரும் சாகவா வருகிறார்கள்! மின்னே பின்னேதான் இருக்கும். நான் என்ன கொடுக்க மாட்டேன் என்று சொல்லுகிறேனா?"<br><br>&lt;angry&gt; "போங்க சாமி! அது ஒண்ணுதான் பாக்கி! ரூ.2.5.4 ஆச்சு. எப்ப வரும்?"</div><div class="prompt"><b>Piece 4.</b> &lt;angry&gt; "தீப்பெட்டியெக் குடு, சொல்றேன்!"<br><br>"பெட்டிக்கென்ன பிரமாதம்! இந்தாருங்க, எப்ப வரும்?"<br><br>"எப்பவா? சம்பளம் நாளைக்குப் போட்ருவாங்கன்னு நினைக்கிறேன்; நாளை இல்லாவிட்டால் திங்கள்கிழமை."<br><br>&lt;angry&gt; "திங்கட்கிழமை நிச்சயந்தானே? நான் சீட்டுக் கட்டணும்!" என்றான்.<br><br>"சரி, பார்க்கிறேன்!" என்று திரும்பினார் தாசர்.<br><br>&lt;angry&gt; "பார்க்கிறேன்னு சொல்ல வேண்டாம். நிச்சயமாக வேண்டும்!"<br><br>[SIGH] ஒரு கவலை தீர்ந்தது... அதாவது திங்கட்கிழமை வரை.<br><br>பாதி வழியில் போகையில், "அப்பா!" என்றது குழந்தை.</div><div class="prompt"><b>Piece 5.</b> &lt;angry&gt; அவர் எதையோ நினைத்துக் கொண்டிருந்ததால், தன்னையறியாமல் கொஞ்சம் கடினமாக, "என்னடி!" என்றார்.<br><br>&lt;sad&gt; "நீதான் கோவிச்சுக்கிறியே, அப்பா! நான் சொல்லமாட்டேன். போ!"<br><br>"கோவம் என்னடி, கோவம்! சும்மா சொல்லு!"<br><br>&lt;happy&gt; "அதோ பார். பல்லு மாமா!"</div></div></details></section>';
+}
+
+function longScenes() {
+  const scenes = [
+    ['L_en_stitched.wav', 'English (baseline)', 'Voice rustom_en_suspense · 4 pieces · 2 min 13 s'],
+    ['L_ta_stitched.wav', 'Tamil', 'Voice gokul_ta_narration · 5 pieces · 2 min 28 s'],
+    ['L_te_stitched.wav', 'Telugu', 'Voice kavitha_te_narration · 4 pieces · 2 min 32 s'],
+    ['L_kn_stitched.wav', 'Kannada', 'Voice suchitra_kn_narration · 4 pieces · 2 min 43 s'],
+  ];
+  const rows = [
+    ['Pieces joined (500-character limit)', '4', '5', '4', '4'],
+    ['Length of the joined scene', '132.7 s', '147.7 s', '152.2 s', '162.7 s'],
+    ['Words skipped or repeated (speech-to-text check)', 'none', 'none', 'none', 'none'],
+    ['Biggest loudness change at a join', '+2.6 dB', '+4.7 dB', '−2.4 dB', '−2.8 dB'],
+    ['Pause at each join', '0.42–0.48 s', '0.40–0.62 s', '0.30–0.59 s', '0.36–0.50 s'],
+    ['Pitch in the angry part, compared with the part before', '+21%', '+105%', '+21%', '+27%'],
+    ['Length of the [SIGH] sound', '1.06 s', '0.80 s', '0.32 s', '0.34 s'],
+    ['API warnings or errors', 'none', 'none', 'none', 'none'],
+  ];
+  const table = '<div class="tscroll"><table class="cmpT"><thead><tr><th scope="col">What we measured</th><th scope="col">English</th><th scope="col">Tamil</th><th scope="col">Telugu</th><th scope="col">Kannada</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+
+  const F = [];
+  F.push('<article class="finding bad" id="L1"><span class="kind">Problem · Tamil</span><h3><span class="num">L1.</span>In Tamil, the angry part jumps to a much higher pitch</h3>' +
+    '<p>When the story turns angry, the Tamil voice\'s pitch rose from about 112 Hz to about 230 Hz, roughly double. In English, Telugu and Kannada the same moment raised the pitch by only about 21% to 27%. We generated the Tamil piece a second time and it happened again: 108 Hz to 225 Hz. A pitch that doubles can sound like a different person, or like a strained voice.</p>' +
+    '<p class="listen">Listen: does the Tamil angry part still sound like the same narrator? Compare it with the English angry part.</p>' +
+    '<div class="cmp">' +
+      lsClip('L_ta_angry_c3.wav', 'Tamil, angry part, first take', 'Pitch about 230 Hz; the fearful part before it is about 112 Hz') +
+      lsClip('L_ta_angry_c3_take2.wav', 'Tamil, angry part, second take', 'Same jump again: about 108 Hz to 225 Hz') +
+      lsClip('L_en_angry_c3.wav', 'English, angry part', 'Pitch about 112 Hz, up from about 92 Hz') +
+      lsClip('L_te_angry_c3.wav', 'Telugu, angry part', 'Pitch about 315 Hz, up from about 259 Hz') +
+    '</div>' +
+    '<p class="fix"><b>Suggested fix:</b> keep the pitch of <em>&lt;angry&gt;</em> close to the voice\'s normal range for each speaker, and show anger through loudness, speed and emphasis instead. Until then, KathaStage can measure the pitch before and after an <em>&lt;angry&gt;</em> tag and flag a jump of more than about 50% for review.</p>' +
+    '<p class="note">Measured, and it repeated. Whether it sounds wrong is for your ears, ideally a Tamil listener\'s.</p></article>');
+
+  F.push('<article class="finding bad" id="L2"><span class="kind">Problem · Tamil joins</span><h3><span class="num">L2.</span>In Tamil, the loudness changes more where pieces are joined</h3>' +
+    '<p>At the join between Tamil pieces 2 and 3, the voice got 4.7 dB louder, although both sides are the same fearful part of the story. The English joins changed by at most 2.6 dB. We recorded both Tamil pieces again. Across the four combinations of takes, the jump stayed in the same direction: +4.7, +3.5, +4.2 and +2.9 dB. The join between Tamil pieces 4 and 5 was +3.9 dB, but there the emotion changes from sad to happy, so some change is expected.</p>' +
+    '<p class="listen">Listen to the Tamil join between pieces 2 and 3, then the English join for comparison.</p>' +
+    '<div class="cmp">' +
+      lsClip('L_ta_join2.wav', 'Tamil, join between pieces 2 and 3', 'About 4 seconds before and after the join, +4.7 dB') +
+      lsClip('L_en_join2.wav', 'English, join between pieces 2 and 3', 'For comparison, +2.3 dB') +
+      lsClip('L_ta_chunk2_take2.wav', 'Tamil piece 2, second take', 'Whole piece, louder than the first take (−17.2 vs −18.8 dB)') +
+      lsClip('L_ta_chunk3_take2.wav', 'Tamil piece 3, second take', 'Whole piece') +
+    '</div>' +
+    '<p class="fix"><b>Suggested fix:</b> match loudness across pieces before joining them, for example by levelling each piece to the same loudness, or by asking for the same loudness in every request. KathaStage can also split long text at emotion changes, so a join does not fall in the middle of one emotion.</p>' +
+    '<p class="note">Measured. A change of about 3 to 5 dB is audible, but please listen to decide whether it stands out in the story.</p></article>');
+
+  F.push('<article class="finding bad" id="L3"><span class="kind">Problem · whisper</span><h3><span class="num">L3.</span>The whisper is uneven, and changes from take to take</h3>' +
+    '<p>The whisper continues across the first join in every language, because the tag is repeated at the start of the next piece. In Tamil, the whispered part in piece 1 was only a little quieter than normal speech (−16.7 dB, 61% voiced). In piece 2 it dropped to −21.0 dB and 38% voiced, which is closer to a real whisper. When we generated Tamil piece 2 again, the whisper came back closer to normal speech (−16.8 dB, 57% voiced). Telugu went the other way: its whispered piece 2 was −15.6 dB on the first take and −19.9 dB on the second. Kannada\'s whispered parts stayed close to normal speech level in both takes.</p>' +
+    '<p class="listen">Listen: does the whisper sound the same before and after the first join? Then compare the two takes of Tamil piece 2.</p>' +
+    '<div class="cmp">' +
+      lsClip('L_ta_whisper_c1.wav', 'Tamil, whispered part in piece 1', '−16.7 dB, 61% voiced') +
+      lsClip('L_ta_whisper_c2.wav', 'Tamil, whispered part in piece 2, first take', '−21.0 dB, 38% voiced') +
+      lsClip('L_ta_whisper_c2_take2.wav', 'Tamil, whispered part in piece 2, second take', '−16.8 dB, 57% voiced') +
+      lsClip('L_te_whisper_c2_take2.wav', 'Telugu, whispered part in piece 2, second take', '−19.9 dB; first take was −15.6 dB') +
+    '</div>' +
+    '<p class="fix"><b>Suggested fix:</b> make <em>&lt;whisper&gt;</em> produce a consistent breathy whisper in every language and every request, and keep that style when a piece starts with a repeated tag. This matches the whisper problem already listed above (finding 1).</p>' +
+    '<p class="note">Levels and voicing are measured. Whether each part sounds whispered needs listening.</p></article>');
+
+  F.push('<article class="finding bad" id="L4"><span class="kind">Check by listening · Telugu and Kannada</span><h3><span class="num">L4.</span>The sigh is much shorter in Telugu and Kannada</h3>' +
+    '<p>The story has one <em>[SIGH]</em>. The time given to it was 1.06 s in English and 0.80 s in Tamil, but only 0.32 s in Telugu and 0.34 s in Kannada. A short slot does not prove the sigh is missing or weak. It only means there is less time for it.</p>' +
+    '<p class="listen">Listen: can you hear a sigh in the Telugu and Kannada clips?</p>' +
+    '<div class="cmp">' +
+      lsClip('L_en_sigh.wav', 'English, around the sigh', 'Sigh slot 1.06 s') +
+      lsClip('L_ta_sigh.wav', 'Tamil, around the sigh', 'Sigh slot 0.80 s') +
+      lsClip('L_te_sigh.wav', 'Telugu, around the sigh', 'Sigh slot 0.32 s') +
+      lsClip('L_kn_sigh.wav', 'Kannada, around the sigh', 'Sigh slot 0.34 s') +
+    '</div>' +
+    '<p class="fix"><b>Suggested fix:</b> if the sighs turn out to be weak, give <em>[SIGH]</em> a minimum length in every language, similar to the English one.</p></article>');
+
+  const G = '<article class="finding good" id="L5"><span class="kind">Worked well</span><h3><span class="num">L5.</span>No skipped or repeated words, and no warnings, in any language</h3>' +
+    '<p>We transcribed every piece with Sarvam speech-to-text (saaras:v4) and compared it with the script. In Tamil, Telugu and Kannada, as in English, no words were skipped or repeated. The only differences were numbers written as digits (for example "eleven" heard as "11") and small spelling or word-joining differences. The four repeat takes matched their scripts in the same way. None of the 17 requests returned a warning or an error. There was no sustained clipping: only a few single samples reached full scale, as in English. Pauses at the joins were short, 0.30 to 0.62 s, including the 0.18 s gap added between pieces.</p>' +
+    '<p class="note">Speech-to-text can guess a word from context, so this shows the words are understandable. It does not prove every word is pronounced perfectly. Pronunciation needs a native listener.</p></article>';
+
+  return '<section id="longscenes"><h2>Long scenes in Tamil, Telugu and Kannada</h2><p class="note"><b>Superseded for Tamil language quality.</b> The Tamil text in this earlier test was translated from English, and some of that Tamil is unnatural. The Telugu and Kannada results are unchanged. The current Tamil test is the Wikisource story above.</p>' +
+    '<p class="lead">We took the same long English story (finding 8), translated it into Tamil, Telugu and Kannada, and had each one read by a native narration voice with Sarvam\'s latest TTS model. Then we compared all four.</p>' +
+    '<p>The translations came from Sarvam\'s translation model. We read each one and corrected 15 mistakes before generating audio, mostly the grandfather being referred to as "she". A few small translation issues remain, such as "gate" becoming "door" in Tamil. They are listed in the details below.</p>' +
+    '<div class="cmp">' + scenes.map(s => lsClip(s[0], s[1], s[2])).join('') + '</div>' +
+    table +
+    '<h3 class="subh">What stood out</h3>' + F.join('') + G +
+    '<details class="block"><summary>Details: translations, repeats and measurements <span class="hint">For anyone who wants to dig in</span></summary><div class="inner">' +
+    '<h4 class="dh">Translations</h4><ul>' +
+    '<li>Mayura in modern-colloquial mode mixed many English words into the translations (56 in Tamil, 47 in Telugu, 84 in Kannada). Asking Mayura for fully native script failed for Tamil with a server error, twice. We used sarvam-translate instead, which gave fully native script and kept every tag.</li>' +
+    '<li>Corrected before audio: Tamil, the old voice became an "old woman\'s voice" and the grandfather was "she" twice. Telugu, "I called out" became "I shouted loudly", and the grandfather was "she" once. Kannada, "grandfather" became "grandmother", the grandfather was "she" several times, and the last line had a feminine verb and a word that reads as "mother-in-law".</li>' +
+    '<li>Left as they are: Tamil uses "door" (கதவு) for "gate". Telugu has "అతను … ఉంది", where the verb does not agree with "he", and "వాటంతట అదే" for "on its own". Kannada uses "ನಾನು ಕೂಗಿದೆ" ("I shouted") for "I called out", and "top of my head" for "above me". These are translation issues, not speech issues. The translations were not reviewed by native speakers.</li></ul>' +
+    '<h4 class="dh">Repeats</h4><ul>' +
+    '<li>Four pieces were generated a second time: Tamil pieces 2 and 3, Telugu piece 2 and Kannada piece 1. All matched their scripts, apart from digits and spelling.</li>' +
+    '<li>Tamil angry pitch jump: repeated (108 to 225 Hz).</li>' +
+    '<li>Tamil join between pieces 2 and 3: stayed louder after the join in all four take combinations (+2.9 to +4.7 dB).</li>' +
+    '<li>Tamil whisper drop in piece 2: did not repeat. Telugu whisper level changed between takes.</li></ul>' +
+    '<h4 class="dh">Joins</h4><ul>' +
+    '<li>Loudness change at each join, last 2 s of one piece to first 2 s of the next. English: −0.7, +2.3, +2.6 dB. Tamil: −3.9, +4.7, 0.0, +3.9 dB. Telugu: −2.4, +1.7, −0.3 dB. Kannada: −2.8, +0.1, −0.6 dB.</li>' +
+    '<li>Loudness change between neighbouring 2 s windows inside a piece, median and largest. English: 1.1 and 4.3 dB. Tamil: 0.9 and 6.3 dB. Telugu: 0.5 and 4.2 dB. Kannada: 0.6 and 2.5 dB.</li>' +
+    '<li>Pitch across joins can change because the emotion changes there, or because the whisper differs. For example, Kannada goes from 176 to 245 Hz at the first join, where the second piece\'s whisper has a higher pitch.</li></ul>' +
+    '<h4 class="dh">Scripts</h4>' +
+    ['ta', 'te', 'kn'].map(c => '<details class="sub"><summary>' + { ta: 'Tamil', te: 'Telugu', kn: 'Kannada' }[c] + ' script, by piece</summary>' + LS_SCRIPTS[c].map((t, i) => '<div class="prompt"><b>Piece ' + (i + 1) + '.</b> ' + script(t) + '</div>').join('') + '</details>').join('') +
+    '</div></details></section>';
+}
+
+function render() {
+  $("#app").innerHTML = summary() + wikiTamil() + longScenes() + detailsArea();
+  matrix();
+  const s1 = Object.values(C).filter(v => v.suite === 1);
+  const first = s1.find(v => v.status === "anomaly") || s1[0]; if (first) showClip(first.id);
+  ["fLang", "fTag", "fMetric", "fFlag"].forEach(i => $("#" + i).addEventListener("change", matrix));
+  const long = $("#long"), svg = $("#curve");
+  svg.addEventListener("click", e => { const r = svg.getBoundingClientRect(); long.currentTime = D.suite3.stitched_sec * (e.clientX - r.left) / r.width; long.play().catch(() => {}); });
+  long.addEventListener("timeupdate", () => { const x = 1200 * long.currentTime / D.suite3.stitched_sec; $("#head").setAttribute("x1", x); $("#head").setAttribute("x2", x); });
+  // open the section that holds a clicked finding clip, then play it there
+  document.querySelectorAll("details.block").forEach(d => d.addEventListener("toggle", () => {}));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.id) showClip(b.dataset.id, true);
+  else if (b.dataset.play) { const det = $("#detail").closest("details"); if (det) det.open = true; showClip(b.dataset.play, true); $("#detail").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else if (b.dataset.seek) { const a = $("#long"); a.currentTime = +b.dataset.seek; a.play().catch(() => {}); }
+  else if (b.dataset.verdict) { const s = store.get(); if (s[selected] === b.dataset.verdict) delete s[selected]; else s[selected] = b.dataset.verdict; store.set(s); $$("[data-verdict]").forEach(x => { const on = s[selected] === x.dataset.verdict; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); }
+});
+document.addEventListener("play", e => $$("audio").forEach(a => { if (a !== e.target) a.pause(); }), true);
+fetch("/api/lab/results").then(async r => { if (!r.ok) throw new Error((await r.json()).detail || r.status); return r.json(); }).then(d => { D = d; C = d.clips; render(); })
+  .catch(e => { $("#app").innerHTML = '<h1>Beta Lab</h1><p>Could not load the results: ' + esc(e.message) + "</p>"; });
+</script>
+</body>
+</html>

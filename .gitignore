@@ -4,3 +4,6 @@ renders/
 __pycache__/
 *.pyc
 telemetry.jsonl
+
+# Beta Lab source audio stays local; the repository keeps the MP3 copies.
+lab_audio/*.wav

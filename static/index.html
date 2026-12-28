@@ -81,6 +81,9 @@
   @keyframes s { to { transform: rotate(360deg); } }
   .progress { font-size: 13px; color: var(--muted); }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 0 30px; }
+  .nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 9px; white-space: nowrap; }
+  .nav a:hover { color: var(--text); } .nav a[aria-current] { background: linear-gradient(135deg, var(--accent), #e8590c); color: #1a0e05; }
 </style>
 </head>
 <body>
@@ -92,6 +95,7 @@
       <div class="subtitle">Direct multi-character scenes with emotion &amp; sound tags · audition takes · stitch the full scene</div>
     </div>
   </div>
+  <nav class="nav" aria-label="Pages"><a href="/" aria-current="page">Studio</a><a href="/lab">Beta Lab</a></nav>
   <div class="badges">
     <span class="badge model">Powered by Sarvam's latest TTS model</span>
     <span class="badge" id="health"><span class="dot"></span>checking…</span>

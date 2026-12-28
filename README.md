@@ -54,7 +54,7 @@ Audio stitching uses only the Python standard library `wave` module; clips are n
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install "sarvamai==0.1.54a1" fastapi uvicorn python-dotenv httpx
+pip install "sarvamai==0.1.54a1" fastapi uvicorn python-dotenv httpx numpy
 
 cp .env.example .env   # fill in SARVAM_API_KEY and SARVAM_TTS_MODEL
 uvicorn app:app --host 127.0.0.1 --port 8765
@@ -69,6 +69,37 @@ curl -X POST http://127.0.0.1:8765/api/render-beat \
   -H "Content-Type: application/json" \
   -d '{"text":"You came back! [LAUGH] <whisper>I knew you would.","language_code":"en-IN","speaker":"aparna_en_companion","takes":1}'
 ```
+
+
+## Beta Lab
+
+The Beta Lab is a read-only page of recorded tests of **Sarvam's latest TTS model**. It plays saved clips only. It does not call Sarvam and it does not include an API key.
+
+Public page: https://venkatchm.github.io/kathastage/
+
+The public page is the file `index.html` at the root of this repository, served by GitHub Pages. It includes the earlier stress tests, the long scenes in Tamil, Telugu and Kannada, the Tamil Wikisource story, the comparison clips, and the standard Tamil Pongal test.
+
+### Run the Beta Lab locally
+
+The local lab is served by the same app as the studio. It reads `static/lab.html`, `lab_results.json`, and the clips in `lab_audio/`. The repository stores those clips as MP3 files. If a `.wav` copy is also present, the local server uses the WAV.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install "sarvamai==0.1.54a1" fastapi uvicorn python-dotenv httpx numpy
+uvicorn app:app --host 127.0.0.1 --port 8765
+```
+
+Open http://127.0.0.1:8765/lab. Viewing the recorded lab does not need an API key. Generating new studio audio does.
+
+You can also open the public `index.html` directly in a browser. That file already contains the recorded audio.
+
+### Tamil sources
+
+Both passages are public domain in India.
+
+- Pudhumaipithan, "ஒரு நாள் கழிந்தது", from Tamil Wikisource, revision 1737729: https://ta.wikisource.org/w/index.php?title=%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%A4%E0%AF%88%E0%AE%95%E0%AE%B3%E0%AF%8D,_%E0%AE%AE%E0%AF%81%E0%AE%B4%E0%AF%81%E0%AE%B5%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AF%8D/%E0%AE%92%E0%AE%B0%E0%AF%81_%E0%AE%A8%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AE%B4%E0%AE%BF%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%A4%E0%AF%81&oldid=1737729
+- டாக்டர் ரா. பி. சேதுப்பிள்ளை, "பொங்கலோ பொங்கல்", from *தமிழின்பம்*, Tamil Wikisource, revision 1229836: https://ta.wikisource.org/w/index.php?title=%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D/%E0%AE%AA%E0%AF%8A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AF%8B_%E0%AE%AA%E0%AF%8A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AF%8D&oldid=1229836
 
 ## Roadmap
 
