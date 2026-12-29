@@ -94,6 +94,16 @@ Open http://127.0.0.1:8765/lab. Viewing the recorded lab does not need an API ke
 
 You can also open the public `index.html` directly in a browser. That file already contains the recorded audio.
 
+### Additional test pipelines
+
+- **Mayura and Sarvam Translate:** [longscene/](longscene/README.md) contains the pipeline that created the Tamil, Telugu and Kannada long scenes. It translates the English scene, generates speech, and compares the result with speech-to-text transcripts. The original translations and results are saved there.
+- **Sarvam 105B:** `generate_stress_tests.py` asks Sarvam 105B to write short lines for testing pauses, numbers, code-mixed speech and pronunciation. The saved run generated 12 lines in Hindi, Bengali and Marathi, stored in [generated_tests/test_set.json](generated_tests/test_set.json). These lines are machine-generated and have not been reviewed by a native speaker or rendered as audio.
+
+```bash
+python generate_stress_tests.py            # generate or reuse the saved test set
+python generate_stress_tests.py --render   # also synthesize one punctuation line per language (needs FFmpeg)
+```
+
 ### Tamil sources
 
 Both passages are public domain in India.

@@ -1,0 +1,149 @@
+{
+  "generator": "sarvam-105b",
+  "note": "Machine-generated test lines. Review with a native speaker before judging TTS naturalness.",
+  "languages": {
+    "hi-IN": {
+      "speaker": "mukul_hi_suspense",
+      "tests": [
+        {
+          "id": "hi_1_punctuation",
+          "category": "punctuation",
+          "text": "मैं कल बाजार जा रहा हूँ; वहाँ से दूध लाना।",
+          "check": "Verify a clear pause after the semicolon.",
+          "audio": null
+        },
+        {
+          "id": "hi_2_numbers",
+          "category": "numbers",
+          "text": "ट्रेन 10:45 पर प्लेटफॉर्म 2 से चलेगी।",
+          "check": "Confirm the time and platform are spoken distinctly.",
+          "audio": null
+        },
+        {
+          "id": "hi_3_code_mixed",
+          "category": "code_mixed",
+          "text": "मुझे आज office से जल्दी निकलना है।",
+          "check": "Ensure the English words are blended naturally.",
+          "audio": null
+        },
+        {
+          "id": "hi_4_pronunciation",
+          "category": "pronunciation",
+          "text": "कल हम Connaught Place घूमने जा रहे हैं।",
+          "check": "Check correct pronunciation of the place name.",
+          "audio": null
+        }
+      ]
+    },
+    "bn-IN": {
+      "speaker": "bimal_bn_suspense",
+      "tests": [
+        {
+          "id": "bn_1_punctuation",
+          "category": "punctuation",
+          "text": "আমি আজ বাজারে গেলাম; তারপর সোজা বাড়ি ফিরলাম।",
+          "check": "Check for a pause after the semicolon.",
+          "audio": null
+        },
+        {
+          "id": "bn_2_numbers",
+          "category": "numbers",
+          "text": "ট্রেনের সময় হলো 10:45, তাই তাড়াতাড়ি বেরোও।",
+          "check": "Check if digits and time format are spoken correctly.",
+          "audio": null
+        },
+        {
+          "id": "bn_3_code_mixed",
+          "category": "code_mixed",
+          "text": "কাল আমার new project এর কাজ শুরু হচ্ছে।",
+          "check": "Check for natural code-mixing with English words.",
+          "audio": null
+        },
+        {
+          "id": "bn_4_pronunciation",
+          "category": "pronunciation",
+          "text": "দাদা, কাল সকালে উইকএন্ডে ঝাড়খণ্ড যাবো।",
+          "check": "Check if the place name Zharakhand is pronounced clearly.",
+          "audio": null
+        }
+      ]
+    },
+    "mr-IN": {
+      "speaker": "mrunal_mr_narration",
+      "tests": [
+        {
+          "id": "mr_1_punctuation",
+          "category": "punctuation",
+          "text": "मला सकाळी लवकर निघायचं आहे; पण बस वेळेवर येईल का?",
+          "check": "Verify the system pauses after the semicolon.",
+          "audio": null
+        },
+        {
+          "id": "mr_2_numbers",
+          "category": "numbers",
+          "text": "आज 10:45 ला ट्रेन पकडायची आहे.",
+          "check": "Ensure the time is spoken clearly with digits.",
+          "audio": null
+        },
+        {
+          "id": "mr_3_code_mixed",
+          "category": "code_mixed",
+          "text": "मला आज office मध्ये meeting attend करायची आहे.",
+          "check": "Check that English words blend naturally with Marathi.",
+          "audio": null
+        },
+        {
+          "id": "mr_4_pronunciation",
+          "category": "pronunciation",
+          "text": "दुपारी आपण केरळ ला जाऊन जेवूया.",
+          "check": "Confirm the system pronounces Kerala correctly.",
+          "audio": null
+        }
+      ]
+    }
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "language": "hi-IN",
+      "ts": "2026-12-29T06:38:59.932005+00:00",
+      "ok": true,
+      "request_id": "20261229_1940679f-930b-4647-9860-c6ded7261de9",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 199,
+        "total_tokens": 410
+      },
+      "api_ok": true,
+      "latency_ms": 1996
+    },
+    {
+      "kind": "chat",
+      "language": "bn-IN",
+      "ts": "2026-12-29T06:39:01.928512+00:00",
+      "ok": true,
+      "request_id": "20261229_dd6cb9e7-ef8f-4470-987b-7dce80cc50e7",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 215,
+        "total_tokens": 426
+      },
+      "api_ok": true,
+      "latency_ms": 1525
+    },
+    {
+      "kind": "chat",
+      "language": "mr-IN",
+      "ts": "2026-12-29T06:39:03.453988+00:00",
+      "ok": true,
+      "request_id": "20261229_f7e7ea50-29e1-47bc-92f2-6bfe7ebdeb36",
+      "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 197,
+        "total_tokens": 408
+      },
+      "api_ok": true,
+      "latency_ms": 1095
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+ "L_en_stitched": [
+  {
+   "file": "L_en_stitched_p1.wav",
+   "start": 0.0,
+   "end": 20.63
+  },
+  {
+   "file": "L_en_stitched_p2.wav",
+   "start": 20.63,
+   "end": 58.78
+  },
+  {
+   "file": "L_en_stitched_p3.wav",
+   "start": 58.78,
+   "end": 78.02
+  },
+  {
+   "file": "L_en_stitched_p4.wav",
+   "start": 78.02,
+   "end": 107.69
+  },
+  {
+   "file": "L_en_stitched_p5.wav",
+   "start": 107.69,
+   "end": 132.72
+  }
+ ],
+ "L_kn_chunk1": [
+  {
+   "file": "L_kn_chunk1_p1.wav",
+   "start": 0.0,
+   "end": 23.64
+  },
+  {
+   "file": "L_kn_chunk1_p2.wav",
+   "start": 23.64,
+   "end": 41.14
+  }
+ ],
+ "L_kn_chunk1_take2": [
+  {
+   "file": "L_kn_chunk1_take2_p1.wav",
+   "start": 0.0,
+   "end": 18.07
+  },
+  {
+   "file": "L_kn_chunk1_take2_p2.wav",
+   "start": 18.07,
+   "end": 41.62
+  }
+ ],
+ "L_kn_chunk2": [
+  {
+   "file": "L_kn_chunk2_p1.wav",
+   "start": 0.0,
+   "end": 16.58
+  },
+  {
+   "file": "L_kn_chunk2_p2.wav",
+   "start": 16.58,
+   "end": 42.76
+  }
+ ],
+ "L_kn_chunk3": [
+  {
+   "file": "L_kn_chunk3_p1.wav",
+   "start": 0.0,
+   "end": 17.82
+  },
+  {
+   "file": "L_kn_chunk3_p2.wav",
+   "start": 17.82,
+   "end": 39.88
+  }
+ ],
+ "L_kn_chunk4": [
+  {
+   "file": "L_kn_chunk4_p1.wav",
+   "start": 0.0,
+   "end": 22.25
+  },
+  {
+   "file": "L_kn_chunk4_p2.wav",
+   "start": 22.25,
+   "end": 38.34
+  }
+ ],
+ "L_kn_stitched": [
+  {
+   "file": "L_kn_stitched_p1.wav",
+   "start": 0.0,
+   "end": 23.6
+  },
+  {
+   "file": "L_kn_stitched_p2.wav",
+   "start": 23.6,
+   "end": 41.22
+  },
+  {
+   "file": "L_kn_stitched_p3.wav",
+   "start": 41.22,
+   "end": 63.91
+  },
+  {
+   "file": "L_kn_stitched_p4.wav",
+   "start": 63.91,
+   "end": 88.4
+  },
+  {
+   "file": "L_kn_stitched_p5.wav",
+   "start": 88.4,
+   "end": 112.23
+  },
+  {
+   "file": "L_kn_stitched_p6.wav",
+   "start": 112.23,
+   "end": 134.27
+  },
+  {
+   "file": "L_kn_stitched_p7.wav",
+   "start": 134.27,
+   "end": 162.66
+  }
+ ],
+ "L_ta_chunk1": [
+  {
+   "file": "L_ta_chunk1_p1.wav",
+   "start": 0.0,
+   "end": 20.71
+  },
+  {
+   "file": "L_ta_chunk1_p2.wav",
+   "start": 20.71,
+   "end": 35.56
+  }
+ ],
+ "L_ta_chunk2": [
+  {
+   "file": "L_ta_chunk2_p1.wav",
+   "start": 0.0,
+   "end": 16.06
+  },
+  {
+   "file": "L_ta_chunk2_p2.wav",
+   "start": 16.06,
+   "end": 35.78
+  }
+ ],
+ "L_ta_chunk2_take2": [
+  {
+   "file": "L_ta_chunk2_take2_p1.wav",
+   "start": 0.0,
+   "end": 12.38
+  },
+  {
+   "file": "L_ta_chunk2_take2_p2.wav",
+   "start": 12.38,
+   "end": 34.74
+  }
+ ],
+ "L_ta_chunk3": [
+  {
+   "file": "L_ta_chunk3_p1.wav",
+   "start": 0.0,
+   "end": 19.94
+  },
+  {
+   "file": "L_ta_chunk3_p2.wav",
+   "start": 19.94,
+   "end": 31.08
+  }
+ ],
+ "L_ta_chunk3_take2": [
+  {
+   "file": "L_ta_chunk3_take2_p1.wav",
+   "start": 0.0,
+   "end": 14.93
+  },
+  {
+   "file": "L_ta_chunk3_take2_p2.wav",
+   "start": 14.93,
+   "end": 31.56
+  }
+ ],
+ "L_ta_chunk4": [
+  {
+   "file": "L_ta_chunk4_p1.wav",
+   "start": 0.0,
+   "end": 12.09
+  },
+  {
+   "file": "L_ta_chunk4_p2.wav",
+   "start": 12.09,
+   "end": 35.22
+  }
+ ],
+ "L_ta_chunk5": [
+  {
+   "file": "L_ta_chunk5_p1.wav",
+   "start": 0.0,
+   "end": 9.36
+  }
+ ],
+ "L_ta_stitched": [
+  {
+   "file": "L_ta_stitched_p1.wav",
+   "start": 0.0,
+   "end": 20.7
+  },
+  {
+   "file": "L_ta_stitched_p2.wav",
+   "start": 20.7,
+   "end": 50.2
+  },
+  {
+   "file": "L_ta_stitched_p3.wav",
+   "start": 50.2,
+   "end": 70.23
+  },
+  {
+   "file": "L_ta_stitched_p4.wav",
+   "start": 70.23,
+   "end": 98.68
+  },
+  {
+   "file": "L_ta_stitched_p5.wav",
+   "start": 98.68,
+   "end": 119.64
+  },
+  {
+   "file": "L_ta_stitched_p6.wav",
+   "start": 119.64,
+   "end": 147.72
+  }
+ ],
+ "L_te_chunk1": [
+  {
+   "file": "L_te_chunk1_p1.wav",
+   "start": 0.0,
+   "end": 21.88
+  },
+  {
+   "file": "L_te_chunk1_p2.wav",
+   "start": 21.88,
+   "end": 39.46
+  }
+ ],
+ "L_te_chunk2": [
+  {
+   "file": "L_te_chunk2_p1.wav",
+   "start": 0.0,
+   "end": 16.07
+  },
+  {
+   "file": "L_te_chunk2_p2.wav",
+   "start": 16.07,
+   "end": 39.88
+  }
+ ],
+ "L_te_chunk2_take2": [
+  {
+   "file": "L_te_chunk2_take2_p1.wav",
+   "start": 0.0,
+   "end": 20.17
+  },
+  {
+   "file": "L_te_chunk2_take2_p2.wav",
+   "start": 20.17,
+   "end": 39.8
+  }
+ ],
+ "L_te_chunk3": [
+  {
+   "file": "L_te_chunk3_p1.wav",
+   "start": 0.0,
+   "end": 13.25
+  },
+  {
+   "file": "L_te_chunk3_p2.wav",
+   "start": 13.25,
+   "end": 37.4
+  }
+ ],
+ "L_te_chunk4": [
+  {
+   "file": "L_te_chunk4_p1.wav",
+   "start": 0.0,
+   "end": 22.32
+  },
+  {
+   "file": "L_te_chunk4_p2.wav",
+   "start": 22.32,
+   "end": 34.9
+  }
+ ],
+ "L_te_stitched": [
+  {
+   "file": "L_te_stitched_p1.wav",
+   "start": 0.0,
+   "end": 21.81
+  },
+  {
+   "file": "L_te_stitched_p2.wav",
+   "start": 21.81,
+   "end": 49.34
+  },
+  {
+   "file": "L_te_stitched_p3.wav",
+   "start": 49.34,
+   "end": 71.96
+  },
+  {
+   "file": "L_te_stitched_p4.wav",
+   "start": 71.96,
+   "end": 95.83
+  },
+  {
+   "file": "L_te_stitched_p5.wav",
+   "start": 95.83,
+   "end": 123.76
+  },
+  {
+   "file": "L_te_stitched_p6.wav",
+   "start": 123.76,
+   "end": 152.18
+  }
+ ],
+ "s3_chunk1": [
+  {
+   "file": "s3_chunk1_p1.wav",
+   "start": 0.0,
+   "end": 13.16
+  },
+  {
+   "file": "s3_chunk1_p2.wav",
+   "start": 13.16,
+   "end": 36.58
+  }
+ ],
+ "s3_chunk2": [
+  {
+   "file": "s3_chunk2_p1.wav",
+   "start": 0.0,
+   "end": 21.93
+  },
+  {
+   "file": "s3_chunk2_p2.wav",
+   "start": 21.93,
+   "end": 34.36
+  }
+ ],
+ "s3_chunk3": [
+  {
+   "file": "s3_chunk3_p1.wav",
+   "start": 0.0,
+   "end": 20.63
+  },
+  {
+   "file": "s3_chunk3_p2.wav",
+   "start": 20.63,
+   "end": 36.18
+  }
+ ],
+ "s3_chunk4": [
+  {
+   "file": "s3_chunk4_p1.wav",
+   "start": 0.0,
+   "end": 25.06
+  }
+ ]
+}

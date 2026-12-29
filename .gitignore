@@ -7,3 +7,8 @@ telemetry.jsonl
 
 # Beta Lab source audio stays local; the repository keeps the MP3 copies.
 lab_audio/*.wav
+
+# Intermediate WAV files and transcription splits from the long-scene pipeline.
+longscene/audio/
+longscene/stt_parts/
+generated_tests/*.wav
